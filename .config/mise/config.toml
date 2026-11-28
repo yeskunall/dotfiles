@@ -35,6 +35,7 @@ hunk = "0.25.0"
 infisical = { version = "0.45.8", asset_pattern = "cli_{{ version }}_{{ os(macos='darwin') }}_{{ arch(x64='amd64') }}.tar.gz" }
 lazydocker = "0.25.2"
 lazygit = "0.66.3"
+mr-boxington = "1.30.0"
 node = "24.22.2"
 nub = "0.11.0"
 pandoc = "3.14"
