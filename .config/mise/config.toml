@@ -111,6 +111,8 @@ zoxide = "0.10.0"
 "brew-cask:tailscale-app" = { version = "latest", os = "macos" }
 "brew-cask:puremac" = { version = "latest", os = "macos" }
 
+"macos-app:stats" = { version = "3.1.1", url = "https://github.com/exelban/stats/releases/download/v{{version}}/Stats.dmg", sha256 = "2fbe64690251e5c92102a2091052c76f440561397fcb7e0246821c331386bdd9", artifact = "Stats.app", os = "macos" }
+
 # Docker only finds CLI plugins in its config directory (`~/.docker/cli-plugins`
 # by default), not PATH or the Homebrew prefix, so link the installed plugins
 # there.
