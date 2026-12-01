@@ -1,9 +1,9 @@
 git:
   autoForwardBranches: none
-  pagers:
-    - pager: hunk pager
+  diffRenderers:
+    - command: hunk pager
       colorArg: always
 gui:
   language: en
   nerdFontsVersion: "3"
-  useHunkModeInStagingView: false
+  useHunkModeInDiffView: false
