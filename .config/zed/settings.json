@@ -1114,6 +1114,7 @@
     "active_language_button": false,
     "cursor_position_button": false,
   },
+  "suggest_extensions": false,
   "tab_bar": {
     "show_nav_history_buttons": false,
     "show_tab_bar_buttons": false,
