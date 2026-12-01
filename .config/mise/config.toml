@@ -2,56 +2,56 @@
 experimental = true
 idiomatic_version_file_enable_tools = ["rust"]
 minimum_release_age = "7d"
-minimum_release_age_excludes = ["http:amp"] # the `http` backend publishes no release dates
+minimum_release_age_excludes = ["http:amp"] # the `http` backend publishes no release dates, so the cooldown can't be checked
 python.uv_venv_auto = true
 self_update.auto = true
 self_update.minimum_release_age = "0s"
 
 [tools]
-act = "0.2.97"
-agent-browser = "0.43.0"
-aws-cli = { version = "2.40.3", symlink_bins = "true" }
+act = "0.2.98"
+agent-browser = "0.44.0"
+aws-cli = { version = "2.42.2", symlink_bins = "true" }
 bat = "0.26.1"
-bun = "1.4.4"
+bun = "1.4.5"
 deno = "2.9.8"
 dive = "0.13.1"
-docker-cli = "29.9.3"
-dprint = "0.64.3"
+docker-cli = "29.10.0"
+dprint = "0.65.0"
 duf = "0.9.1"
-exiftool = "13.63"
+exiftool = "13.64"
 fd = "10.5.2"
-flyctl = "0.5.10"
-fx = "40.0.1"
+flyctl = "0.5.16"
+fx = "40.0.2"
 fzf = "0.75.0"
-gcloud = "593.0.0"
+gcloud = "594.0.0"
 git-filter-repo = "2.47.0"
-git-town = "24.1.1"
-github-cli = "2.104.0"
+git-town = "24.2.0"
+github-cli = "2.105.0"
 glow = "3.0.0"
 go = "1.27.4"
 golangci-lint = "2.15.0"
 gum = "2.0.2"
 hunk = "0.25.0"
-infisical = { version = "0.45.8", asset_pattern = "cli_{{ version }}_{{ os(macos='darwin') }}_{{ arch(x64='amd64') }}.tar.gz" }
+infisical = { version = "0.45.14", asset_pattern = "cli_{{ version }}_{{ os(macos='darwin') }}_{{ arch(x64='amd64') }}.tar.gz" }
 lazydocker = "0.25.2"
 lazygit = "0.66.3"
-mr-boxington = "1.30.0"
-node = "24.22.2"
-nub = "0.11.0"
+mr-boxington = "1.31.0"
+node = "24.22.3"
+nub = "0.11.2"
 pandoc = "3.14"
-pipx = "1.18.16"
+pipx = "1.19.1"
 python = "3.15.2"
 qsv = "28.0.0"
 rclone = "1.76.0"
 ripgrep = "15.2.0"
 ruby = "3.4.12"
-rumdl = "0.3.4"
+rumdl = "0.3.5"
 typst = "0.15.1"
-uv = "0.13.8"
-vale = "3.27.0"
-vendir = "0.46.3"
+uv = "0.13.9"
+vale = "3.28.1"
+vendir = "0.47.0"
 yq = "4.54.3"
-yt-dlp = "2026.10.26"
+yt-dlp = "2026.11.23"
 zig = "0.17.1"
 zls = "0.17.0"
 zoxide = "0.10.0"
@@ -60,10 +60,10 @@ zoxide = "0.10.0"
 "aqua:duckdb/duckdb" = "1.5.6"
 "aqua:neilotoole/sq" = "0.55.0"
 "aqua:neovim/neovim" = "0.12.6"
-"aqua:pnpm/pnpm" = "12.21.0"
+"aqua:pnpm/pnpm" = "12.23.0"
 
 "conda:aria2" = "1.37.0"
-"conda:ffmpeg" = "9.0.2"
+"conda:ffmpeg" = "9.1.0"
 "conda:imagemagick" = "7.1.2_31"
 "conda:poppler" = "26.11.0"
 "conda:sqlite" = "3.54.1"
@@ -73,11 +73,11 @@ zoxide = "0.10.0"
 "github:ipinfo/cli" = { version = "3.3.4", version_prefix = "ipinfo-", matching = "ipinfo_", rename_exe = { "ipinfo_*" = "ipinfo" } }
 "github:natesales/q" = "0.19.12"
 "github:pystardust/ani-cli" = "5.1"
-"github:rilldata/rill" = "0.91.3"
+"github:rilldata/rill" = "0.92.1"
 
-"http:amp" = { version = "0.0.1795608053-gcec25c", url = "https://static.ampcode.com/cli/{{ version }}/amp-darwin-arm64", checksum_url = "https://static.ampcode.com/cli/{{ version }}/darwin-arm64-amp.sha256", version_list_url = "https://static.ampcode.com/cli/cli-version.txt" }
+"http:amp" = { version = "0.0.1796097671-gc976f7", url = "https://static.ampcode.com/cli/{{ version }}/amp-darwin-arm64", checksum_url = "https://static.ampcode.com/cli/{{ version }}/darwin-arm64-amp.sha256", version_list_url = "https://static.ampcode.com/cli/cli-version.txt" }
 
-"npm:@tigrisdata/cli" = "3.17.2"
+"npm:@tigrisdata/cli" = "3.19.0"
 
 "pipx:csvkit" = "2.2.0"
 "pipx:fonttools" = "4.68.0"
@@ -111,6 +111,8 @@ zoxide = "0.10.0"
 "brew-cask:tailscale-app" = { version = "latest", os = "macos" }
 "brew-cask:puremac" = { version = "latest", os = "macos" }
 
+# `stats` has a Homebrew cask, but this installs without Homebrew; bump `version`
+# and `sha256` together.
 "macos-app:stats" = { version = "3.1.1", url = "https://github.com/exelban/stats/releases/download/v{{version}}/Stats.dmg", sha256 = "2fbe64690251e5c92102a2091052c76f440561397fcb7e0246821c331386bdd9", artifact = "Stats.app", os = "macos" }
 
 # Docker only finds CLI plugins in its config directory (`~/.docker/cli-plugins`
