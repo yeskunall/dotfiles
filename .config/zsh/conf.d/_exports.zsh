@@ -45,6 +45,9 @@ export CARGO_HOME="${XDG_CONFIG_HOME}/cargo";
 # Opt-out of PlanetScale/Prisma Telemetry
 export CHECKPOINT_DISABLE="1";
 
+# Needed for `gcloud`
+export CLOUDSDK_PYTHON="$("$HOME/.local/bin/mise" which python)";
+
 export DELTA_CONFIG_DIR="${XDG_CONFIG_HOME}/delta";
 
 export DUCKDB_HISTORY="${XDG_CONFIG_HOME}/duckdb/.duckdb_history";
