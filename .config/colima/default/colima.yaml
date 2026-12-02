@@ -8,8 +8,11 @@ memory: 8
 # Propagate inotify file events to the VM (experimental)
 mountInotify: true
 mountType: sshfs
+
+# An explicit empty list mounts $HOME; omitting the key mounts nothing
+mounts: []
+
 portForwarder: grpc
-rootDisk: 20
 
 # Colima treats a config without `runtime` as empty
 runtime: docker
