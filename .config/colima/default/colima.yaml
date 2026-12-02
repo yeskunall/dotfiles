@@ -9,7 +9,7 @@ memory: 8
 mountInotify: true
 mountType: sshfs
 
-# An explicit empty list mounts $HOME; omitting the key mounts nothing
+# Omitting the key mounts nothing
 mounts: []
 
 portForwarder: grpc
