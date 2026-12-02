@@ -1,0 +1,20 @@
+cpu: 4
+
+# Colima loads 0GiB if nothing is set here
+disk: 100
+
+memory: 8
+
+# Propagate inotify file events to the VM (experimental)
+mountInotify: true
+mountType: sshfs
+portForwarder: grpc
+rootDisk: 20
+
+# Colima treats a config without `runtime` as empty
+runtime: docker
+
+# Set this explicitly so Colima can load its SSH config
+sshConfig: true
+
+vmType: vz
