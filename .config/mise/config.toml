@@ -72,7 +72,6 @@ zoxide = "0.10.0"
 "github:beeper/bridge-manager" = { version = "0.15.0", version_prefix = "v", matching = "bbctl-macos-", rename_exe = { "bbctl-macos-*" = "bbctl" } }
 "github:icann/icann-rdap" = "1.0.1"
 "github:ipinfo/cli" = { version = "3.3.4", version_prefix = "ipinfo-", matching = "ipinfo_", rename_exe = { "ipinfo_*" = "ipinfo" } }
-"github:natesales/q" = "0.19.12"
 "github:pystardust/ani-cli" = "5.1"
 "github:rilldata/rill" = "0.92.1"
 
