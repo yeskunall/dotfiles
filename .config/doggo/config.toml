@@ -1,4 +1,4 @@
-# Reference: https://doggo.mrkaran.dev/docs/guide/reference/#configuration-file-and-environment-variables
+# Reference: https://github.com/mr-karan/doggo/blob/v1.4.2/config-cli-sample.toml
 
 http3 = false
 nameserver = ["https://cloudflare-dns.com/dns-query"]
