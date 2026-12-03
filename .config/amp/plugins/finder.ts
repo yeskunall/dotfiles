@@ -111,6 +111,10 @@ async function runSubagent(
 		await thread.appendUserMessage({ type: "user-message", content: message })
 		const reply = await thread.waitForResponse({ timeoutMs })
 		return reply.content.flatMap((block) => (block.type === "text" ? [block.text] : [])).join("")
+	} catch (error) {
+		// A timed-out thread keeps running, so stop it before surfacing the failure.
+		await thread.cancel().catch(() => {})
+		throw error
 	} finally {
 		ctx.signal.removeEventListener("abort", cancel)
 	}

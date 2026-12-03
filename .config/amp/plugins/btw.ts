@@ -48,6 +48,8 @@ export default function (amp: PluginAPI) {
       try {
         answer = textOf(await btw.waitForResponse({ timeoutMs: responseTimeoutMs })) || "(No response.)"
       } catch (error) {
+        // A timed-out side thread keeps running, so stop it before reporting the failure.
+        await btw.cancel().catch(() => {})
         answer = `The side thread did not finish: ${error instanceof Error ? error.message : String(error)}`
       }
 
