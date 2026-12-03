@@ -48,9 +48,10 @@ export default function (amp: PluginAPI) {
       try {
         answer = textOf(await btw.waitForResponse({ timeoutMs: responseTimeoutMs })) || "(No response.)"
       } catch (error) {
-        // A timed-out side thread keeps running, so stop it before reporting the failure.
+        // A timed-out side thread keeps running, so stop it and say so instead of offering a dead thread.
         await btw.cancel().catch(() => {})
-        answer = `The side thread did not finish: ${error instanceof Error ? error.message : String(error)}`
+        await ctx.ui.notify(`The side thread was stopped: ${error instanceof Error ? error.message : String(error)}`)
+        return
       }
 
       const open = await ctx.ui.confirm({
