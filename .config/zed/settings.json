@@ -897,8 +897,8 @@
     },
   },
   "auto_update": false,
-  "buffer_font_size": 14,
-  "buffer_font_family": "Liga SFMono Nerd Font",
+  "buffer_font_size": 15,
+  "buffer_font_family": "OpenMono Kinky Lite",
   "buffer_font_weight": 500.0,
   "calls": {
     "mute_on_join": true,

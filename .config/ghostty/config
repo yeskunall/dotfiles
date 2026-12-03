@@ -4,7 +4,7 @@ copy-on-select = clipboard
 cursor-click-to-move = true
 cursor-style = block
 cursor-style-blink = true
-font-family = Liga SFMono Nerd Font
+font-family = OpenMono Nerd
 macos-titlebar-style = tabs
 maximize = true
 keybind = super+k=clear_screen
