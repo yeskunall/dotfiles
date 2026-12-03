@@ -76,8 +76,8 @@ zoxide = "0.10.0"
 "github:rilldata/rill" = "0.92.1"
 
 "http:amp" = [
-  { version = "0.0.1796313654-g9c1bc9", url = "https://static.ampcode.com/cli/{{ version }}/amp-darwin-arm64", checksum_url = "https://static.ampcode.com/cli/{{ version }}/darwin-arm64-amp.sha256", version_list_url = "https://static.ampcode.com/cli/cli-version.txt", os = "macos" },
   { version = "0.0.1796313654-g9c1bc9", url = "https://static.ampcode.com/cli/{{ version }}/amp-linux-x64", checksum_url = "https://static.ampcode.com/cli/{{ version }}/linux-x64-amp.sha256", version_list_url = "https://static.ampcode.com/cli/cli-version.txt", os = "linux" },
+  { version = "0.0.1796313654-g9c1bc9", url = "https://static.ampcode.com/cli/{{ version }}/amp-darwin-arm64", checksum_url = "https://static.ampcode.com/cli/{{ version }}/darwin-arm64-amp.sha256", version_list_url = "https://static.ampcode.com/cli/cli-version.txt", os = "macos" },
 ]
 
 "npm:@tigrisdata/cli" = "3.19.0"
