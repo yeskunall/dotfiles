@@ -1,6 +1,6 @@
 import type { PluginAPI, ThreadAssistantMessage } from "@ampcode/plugin"
 
-const MODEL = "deepseek/deepseek-v4.1-flash"
+const MODEL = "deepseek/deepseek-v4.1-flash-1017"
 const REASONING_EFFORT = "high"
 
 export const description =
