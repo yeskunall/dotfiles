@@ -137,6 +137,21 @@ local function pack(specs, opts)
   vim.pack.add(specs, opts)
 end
 
+-- Parsers are versioned separately from the plugin, so rebuild them whenever
+-- nvim-treesitter itself is installed or updated. Register this before the
+-- first `vim.pack.add()`: the first call installs every plugin listed in
+-- `nvim-pack-lock.json`, including nvim-treesitter, so the install event would
+-- otherwise fire before this hook exists.
+vim.api.nvim_create_autocmd("PackChanged", {
+  callback = function(ev)
+    local kind = ev.data.kind
+    if ev.data.spec.name ~= "nvim-treesitter" then return end
+    if kind ~= "install" and kind ~= "update" then return end
+    if not ev.data.active then vim.cmd.packadd "nvim-treesitter" end
+    vim.cmd "TSUpdate"
+  end,
+})
+
 -- [[ Colorscheme ]]
 -- The one plugin that has to load during startup: a colorscheme applied after
 -- the first redraw would flash the default theme.
@@ -174,20 +189,6 @@ vim.keymap.set("n", "<leader>e", toggle_files, { desc = "Toggle explorer" })
 -- Its `plugin/` scripts only register `:TSInstall`/`:TSUpdate` and the
 -- filetype-to-parser mappings, so they are cheap enough to source at startup.
 -- The modules that do the actual work stay lazy.
--- Parsers are versioned separately from the plugin, so rebuild them whenever
--- nvim-treesitter itself is installed or updated. Register this before adding
--- the plugin so the first install also triggers a rebuild, for example when
--- switching from the old LazyVim setup that left parsers behind.
-vim.api.nvim_create_autocmd("PackChanged", {
-  callback = function(ev)
-    local kind = ev.data.kind
-    if ev.data.spec.name ~= "nvim-treesitter" then return end
-    if kind ~= "install" and kind ~= "update" then return end
-    if not ev.data.active then vim.cmd.packadd "nvim-treesitter" end
-    vim.cmd "TSUpdate"
-  end,
-})
-
 pack(
   { { src = gh "nvim-treesitter/nvim-treesitter", version = "main" } },
   { load = true }
