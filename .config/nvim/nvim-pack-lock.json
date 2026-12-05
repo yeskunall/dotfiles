@@ -1,0 +1,17 @@
+{
+  "plugins": {
+    "mini.nvim": {
+      "rev": "41f859362ec0a777e7510cb9e9540c1baa3b171a",
+      "src": "https://github.com/nvim-mini/mini.nvim"
+    },
+    "nvim-treesitter": {
+      "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter",
+      "version": "'main'"
+    },
+    "tokyonight.nvim": {
+      "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
+      "src": "https://github.com/folke/tokyonight.nvim"
+    }
+  }
+}

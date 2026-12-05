@@ -1,1 +1,52 @@
 <kbd>🍙 neovim</kbd>
+
+A hand-written Neovim config inspired by
+[kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim). It is not a fork:
+everything lives in this repo and is meant to be read top to bottom.
+
+## Requirements
+
+- Neovim 0.12+ (uses the built-in `vim.pack` plugin manager)
+- `git`
+- A Nerd Font in the terminal (this repo uses Liga SFMono Nerd Font)
+- `tree-sitter` CLI and a C compiler, for building parsers
+
+## Layout
+
+- [`init.lua`](./init.lua) — options, keymaps, autocommands, and the plugin spec.
+
+## Plugins
+
+Installed and pinned by `vim.pack`; the revisions live in
+[`nvim-pack-lock.json`](./nvim-pack-lock.json).
+
+| Plugin | Provides | Loaded |
+| --- | --- | --- |
+| [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) | Colorscheme | Startup |
+| [mini.nvim](https://github.com/nvim-mini/mini.nvim) | Icons, file explorer, statusline | Startup (icons, statusline); first `<leader>e` (files) |
+| [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) (`main`) | Syntax highlighting | First buffer; parsers install on demand |
+
+There is no LSP setup yet.
+
+## Keymaps
+
+| Key | Action |
+| --- | --- |
+| `<leader>e` | Toggle the file explorer |
+| `<C-h>` `<C-j>` `<C-k>` `<C-l>` | Move between windows |
+| `<S-h>` `<S-l>` | Previous / next buffer |
+| `<Esc>` | Clear search highlights |
+| `<Esc><Esc>` | Leave terminal mode |
+
+## Maintenance
+
+- Update plugins: `:lua vim.pack.update()`
+- Inspect plugins without updating: `:lua vim.pack.update(nil, { offline = true })`
+- Treesitter parsers install themselves the first time a language is opened.
+  `:TSUpdate` and `:TSInstall <language>` are available when you need them.
+
+## Notes
+
+- Ligatures are a terminal/font feature. Ghostty renders them for Liga SFMono
+  Nerd Font; Neovim has no ligature option to set.
+- [`screenshots/`](./screenshots) shows the config in use.
