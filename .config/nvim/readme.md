@@ -22,7 +22,7 @@ Installed and pinned by `vim.pack`; the revisions live in
 
 | Plugin | Provides | Loaded |
 | --- | --- | --- |
-| [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) | Colorscheme | Startup |
+| [github-nvim-theme](https://github.com/projekt0n/github-nvim-theme) | Colorscheme (GitHub Dark, matches Ghostty) | Startup |
 | [mini.nvim](https://github.com/nvim-mini/mini.nvim) | Icons, file explorer, statusline | Startup (icons, statusline); first `<leader>e` (files) |
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) (`main`) | Syntax highlighting | First buffer; parsers install on demand |
 

@@ -154,10 +154,11 @@ vim.api.nvim_create_autocmd("PackChanged", {
 
 -- [[ Colorscheme ]]
 -- The one plugin that has to load during startup: a colorscheme applied after
--- the first redraw would flash the default theme.
-pack { gh "folke/tokyonight.nvim" }
-require("tokyonight").setup { style = "night" }
-vim.cmd.colorscheme "tokyonight-night"
+-- the first redraw would flash the default theme. GitHub Dark matches the
+-- Ghostty theme in `.config/ghostty/themes/github-dark`.
+pack { gh "projekt0n/github-nvim-theme" }
+require("github-theme").setup { theme = "github_dark_default" }
+vim.cmd.colorscheme "github_dark_default"
 
 -- [[ Icons ]]
 -- mini.icons provides the filetype glyphs used by the file explorer and the
