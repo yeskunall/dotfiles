@@ -179,6 +179,18 @@ pack(
   { load = true }
 )
 
+-- Parsers are versioned separately from the plugin, so rebuild them whenever
+-- nvim-treesitter itself is installed or updated.
+vim.api.nvim_create_autocmd("PackChanged", {
+  callback = function(ev)
+    local kind = ev.data.kind
+    if ev.data.spec.name ~= "nvim-treesitter" then return end
+    if kind ~= "install" and kind ~= "update" then return end
+    if not ev.data.active then vim.cmd.packadd "nvim-treesitter" end
+    vim.cmd "TSUpdate"
+  end,
+})
+
 local function treesitter_attach(buf, lang)
   if not vim.api.nvim_buf_is_valid(buf) then return end
   if not vim.treesitter.language.add(lang) then return end

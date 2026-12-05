@@ -43,7 +43,8 @@ There is no LSP setup yet.
 - Update plugins: `:lua vim.pack.update()`
 - Inspect plugins without updating: `:lua vim.pack.update(nil, { offline = true })`
 - Treesitter parsers install themselves the first time a language is opened.
-  `:TSUpdate` and `:TSInstall <language>` are available when you need them.
+  Updating nvim-treesitter through `vim.pack.update()` rebuilds the installed
+  parsers automatically; `:TSUpdate` and `:TSInstall <language>` also work.
 
 ## Notes
 
