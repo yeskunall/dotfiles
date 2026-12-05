@@ -11,8 +11,8 @@
 -- the icon set, and the statusline run at startup; everything else loads the
 -- first time it is actually needed.
 
--- The terminal is set up with a Nerd Font, so plugins are allowed to use icon
--- glyphs.
+-- The terminal is set up with a Nerd Font (OpenMono Nerd), so plugins are
+-- allowed to use icon glyphs.
 vim.g.have_nerd_font = true
 
 -- Leader keys must be set before any mapping is created.

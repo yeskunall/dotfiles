@@ -8,7 +8,7 @@ everything lives in this repo and is meant to be read top to bottom.
 
 - Neovim 0.12+ (uses the built-in `vim.pack` plugin manager)
 - `git`
-- A Nerd Font in the terminal
+- A Nerd Font in the terminal (OpenMono Nerd)
 - `tree-sitter` CLI and a C compiler, for building parsers
 
 ## Layout
@@ -48,6 +48,6 @@ There is no LSP setup yet.
 
 ## Notes
 
-- Ligatures are a terminal/font feature. Ghostty renders them for the configured
-  font; Neovim has no ligature option to set.
+- Ligatures are a terminal/font feature. Ghostty renders them for OpenMono Nerd;
+  Neovim has no ligature option to set.
 - [`screenshots/`](./screenshots) shows the config in use.
