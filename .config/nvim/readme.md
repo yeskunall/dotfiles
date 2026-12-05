@@ -9,7 +9,7 @@ everything lives in this repo and is meant to be read top to bottom.
 - Neovim 0.12+ (uses the built-in `vim.pack` plugin manager)
 - `git`
 - A Nerd Font in the terminal (OpenMono Nerd)
-- `tree-sitter` CLI and a C compiler, for building parsers
+- `tree-sitter` CLI (0.26.1 or later) and a C compiler, for building parsers
 
 ## Layout
 

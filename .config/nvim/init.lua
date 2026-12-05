@@ -174,12 +174,38 @@ require("mini.statusline").setup { use_icons = vim.g.have_nerd_font }
 -- mini.files opens a column-based explorer with devicons. Loaded on first use.
 local function toggle_files()
   local MiniFiles = require "mini.files"
-  if not MiniFiles.close() then
-    local path = vim.api.nvim_buf_get_name(0)
-    MiniFiles.open(path ~= "" and path or nil, false)
+
+  -- `close()` returns true when it closed, false when the user declined, and
+  -- nil when no explorer was open. Only the last case should open one.
+  if MiniFiles.close() ~= nil then return end
+
+  local path = vim.api.nvim_buf_get_name(0)
+  if vim.fn.filereadable(path) == 0 and vim.fn.isdirectory(path) == 0 then
+    -- Terminal buffers and unsaved files have names that are not paths.
+    path = vim.fn.getcwd()
   end
+  MiniFiles.open(path, false)
 end
 vim.keymap.set("n", "<leader>e", toggle_files, { desc = "Toggle explorer" })
+
+-- netrw is disabled above, so `nvim .` would otherwise show an empty buffer.
+-- Load mini.files only when a directory is opened; file sessions stay lazy.
+local minifiles_setup = false
+vim.api.nvim_create_autocmd("BufEnter", {
+  callback = function(ev)
+    local path = vim.api.nvim_buf_get_name(ev.buf)
+    if vim.fn.isdirectory(path) ~= 1 then return end
+    if minifiles_setup then return end
+
+    minifiles_setup = true
+    require("mini.files").setup()
+    vim.schedule(function()
+      if vim.api.nvim_get_current_buf() == ev.buf then
+        require("mini.files").open(path, false)
+      end
+    end)
+  end,
+})
 
 -- [[ Treesitter ]]
 -- The `main` branch builds parsers with the `tree-sitter` CLI (the legacy
@@ -216,7 +242,12 @@ vim.api.nvim_create_autocmd("FileType", {
       -- not include yet, so refresh it before attaching.
       TS.install(lang):await(function()
         vim.o.rtp = vim.o.rtp
-        vim.schedule(function() treesitter_attach(buf, lang) end)
+        vim.schedule(function()
+          if not vim.api.nvim_buf_is_valid(buf) then return end
+          if vim.bo[buf].filetype == filetype then
+            treesitter_attach(buf, lang)
+          end
+        end)
       end)
     else
       -- A parser bundled with Neovim or installed elsewhere.
