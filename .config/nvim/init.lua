@@ -172,6 +172,14 @@ require("mini.statusline").setup { use_icons = vim.g.have_nerd_font }
 
 -- [[ File explorer ]]
 -- mini.files opens a column-based explorer with devicons. Loaded on first use.
+local minifiles_ready = false
+local function setup_minifiles()
+  if minifiles_ready then return false end
+  minifiles_ready = true
+  require("mini.files").setup()
+  return true
+end
+
 local function toggle_files()
   local MiniFiles = require "mini.files"
 
@@ -179,6 +187,7 @@ local function toggle_files()
   -- nil when no explorer was open. Only the last case should open one.
   if MiniFiles.close() ~= nil then return end
 
+  setup_minifiles()
   local path = vim.api.nvim_buf_get_name(0)
   if vim.fn.filereadable(path) == 0 and vim.fn.isdirectory(path) == 0 then
     -- Terminal buffers and unsaved files have names that are not paths.
@@ -190,15 +199,12 @@ vim.keymap.set("n", "<leader>e", toggle_files, { desc = "Toggle explorer" })
 
 -- netrw is disabled above, so `nvim .` would otherwise show an empty buffer.
 -- Load mini.files only when a directory is opened; file sessions stay lazy.
-local minifiles_setup = false
 vim.api.nvim_create_autocmd("BufEnter", {
   callback = function(ev)
     local path = vim.api.nvim_buf_get_name(ev.buf)
     if vim.fn.isdirectory(path) ~= 1 then return end
-    if minifiles_setup then return end
-
-    minifiles_setup = true
-    require("mini.files").setup()
+    -- When setup already ran, its own directory handler opens the explorer.
+    if not setup_minifiles() then return end
     vim.schedule(function()
       if vim.api.nvim_get_current_buf() == ev.buf then
         require("mini.files").open(path, false)
