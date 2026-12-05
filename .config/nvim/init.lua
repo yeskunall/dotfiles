@@ -206,6 +206,10 @@ vim.api.nvim_create_autocmd("BufEnter", {
     if vim.fn.isdirectory(path) ~= 1 then return end
     -- When setup already ran, its own directory handler opens the explorer.
     if not setup_minifiles() then return end
+    -- Mirror mini.files' own directory preparation, which does not run for the
+    -- event that triggered this setup.
+    vim.b[ev.buf].minifiles_processed_dir = true
+    vim.bo[ev.buf].bufhidden = "wipe"
     vim.schedule(function()
       if vim.api.nvim_get_current_buf() == ev.buf then
         require("mini.files").open(path, false)
@@ -233,6 +237,8 @@ local function treesitter_attach(buf, lang)
   vim.treesitter.start(buf, lang)
 end
 
+local pending_parsers = {}
+
 vim.api.nvim_create_autocmd("FileType", {
   desc = "Enable treesitter highlighting, installing the parser if needed",
   callback = function(ev)
@@ -244,15 +250,28 @@ vim.api.nvim_create_autocmd("FileType", {
     if vim.tbl_contains(TS.get_installed "parsers", lang) then
       treesitter_attach(buf, lang)
     elseif vim.tbl_contains(TS.get_available(), lang) then
-      -- Build the parser in the background, then highlight this buffer. Parsers
-      -- land in `<data>/site`, which a fresh session's cached runtime path may
-      -- not include yet, so refresh it before attaching.
+      -- Build the parser once per language. A second install while one is in
+      -- flight makes nvim-treesitter block in vim.wait(), so queue the buffer
+      -- on the first build instead.
+      local waiting = pending_parsers[lang]
+      if waiting then
+        waiting[#waiting + 1] = { buf = buf, filetype = filetype }
+        return
+      end
+
+      waiting = { { buf = buf, filetype = filetype } }
+      pending_parsers[lang] = waiting
       TS.install(lang):await(function()
+        pending_parsers[lang] = nil
+        -- Parsers land in `<data>/site`, which a fresh session's cached
+        -- runtime path may not include yet, so refresh it before attaching.
         vim.o.rtp = vim.o.rtp
         vim.schedule(function()
-          if not vim.api.nvim_buf_is_valid(buf) then return end
-          if vim.bo[buf].filetype == filetype then
-            treesitter_attach(buf, lang)
+          for _, item in ipairs(waiting) do
+            local valid = vim.api.nvim_buf_is_valid(item.buf)
+            if valid and vim.bo[item.buf].filetype == item.filetype then
+              treesitter_attach(item.buf, lang)
+            end
           end
         end)
       end)
