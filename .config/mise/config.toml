@@ -106,6 +106,7 @@ zoxide = "0.10.0"
 "brew-cask:font-sf-mono-nerd-font-ligaturized" = { version = "latest", os = "macos" }
 "brew-cask:knockknock" = { version = "latest", os = "macos" }
 "brew-cask:localsend" = { version = "latest", os = "macos" }
+"brew-cask:pen" = { version = "latest", os = "macos" }
 "brew-cask:raycast" = { version = "latest", os = "macos" }
 "brew-cask:session-manager-plugin" = { version = "latest", os = "macos" }
 "brew-cask:tailscale-app" = { version = "latest", os = "macos" }
