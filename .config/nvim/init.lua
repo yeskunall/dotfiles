@@ -11,8 +11,8 @@
 -- the icon set, and the statusline run at startup; everything else loads the
 -- first time it is actually needed.
 
--- The terminal is set up with a Nerd Font (Liga SFMono Nerd Font in Ghostty),
--- so plugins are allowed to use icon glyphs.
+-- The terminal is set up with a Nerd Font (OpenMono Nerd in the Ghostty
+-- config), so plugins are allowed to use icon glyphs.
 vim.g.have_nerd_font = true
 
 -- Leader keys must be set before any mapping is created.
@@ -174,13 +174,10 @@ vim.keymap.set("n", "<leader>e", toggle_files, { desc = "Toggle explorer" })
 -- Its `plugin/` scripts only register `:TSInstall`/`:TSUpdate` and the
 -- filetype-to-parser mappings, so they are cheap enough to source at startup.
 -- The modules that do the actual work stay lazy.
-pack(
-  { { src = gh "nvim-treesitter/nvim-treesitter", version = "main" } },
-  { load = true }
-)
-
 -- Parsers are versioned separately from the plugin, so rebuild them whenever
--- nvim-treesitter itself is installed or updated.
+-- nvim-treesitter itself is installed or updated. Register this before adding
+-- the plugin so the first install also triggers a rebuild, for example when
+-- switching from the old LazyVim setup that left parsers behind.
 vim.api.nvim_create_autocmd("PackChanged", {
   callback = function(ev)
     local kind = ev.data.kind
@@ -190,6 +187,11 @@ vim.api.nvim_create_autocmd("PackChanged", {
     vim.cmd "TSUpdate"
   end,
 })
+
+pack(
+  { { src = gh "nvim-treesitter/nvim-treesitter", version = "main" } },
+  { load = true }
+)
 
 local function treesitter_attach(buf, lang)
   if not vim.api.nvim_buf_is_valid(buf) then return end
@@ -208,8 +210,13 @@ vim.api.nvim_create_autocmd("FileType", {
     if vim.tbl_contains(TS.get_installed "parsers", lang) then
       treesitter_attach(buf, lang)
     elseif vim.tbl_contains(TS.get_available(), lang) then
-      -- Build the parser in the background, then highlight this buffer.
-      TS.install(lang):await(function() treesitter_attach(buf, lang) end)
+      -- Build the parser in the background, then highlight this buffer. Parsers
+      -- land in `<data>/site`, which a fresh session's cached runtime path may
+      -- not include yet, so refresh it before attaching.
+      TS.install(lang):await(function()
+        vim.o.rtp = vim.o.rtp
+        vim.schedule(function() treesitter_attach(buf, lang) end)
+      end)
     else
       -- A parser bundled with Neovim or installed elsewhere.
       treesitter_attach(buf, lang)
