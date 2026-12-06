@@ -75,7 +75,7 @@ zoxide = "0.10.0"
 "github:pystardust/ani-cli" = "5.2"
 "github:rilldata/rill" = "0.92.1"
 
-"http:amp" = { version = "0.0.1796472045-g038341", url = "https://static.ampcode.com/cli/{{ version }}/amp-{{ os(macos='darwin') }}-{{ arch() }}", checksum_url = "https://static.ampcode.com/cli/{{ version }}/{{ os(macos='darwin') }}-{{ arch() }}-amp.sha256", version_list_url = "https://static.ampcode.com/cli/cli-version.txt" }
+"http:amp" = { version = "0.0.1796558439-gea6091", url = "https://static.ampcode.com/cli/{{ version }}/amp-{{ os(macos='darwin') }}-{{ arch() }}", checksum_url = "https://static.ampcode.com/cli/{{ version }}/{{ os(macos='darwin') }}-{{ arch() }}-amp.sha256", version_list_url = "https://static.ampcode.com/cli/cli-version.txt" }
 
 "npm:@tigrisdata/cli" = "3.20.0"
 
