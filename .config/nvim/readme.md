@@ -24,6 +24,7 @@ Installed and pinned by `vim.pack`; the revisions live in
 | Plugin | Provides | Loaded |
 | --- | --- | --- |
 | [github-nvim-theme](https://github.com/projekt0n/github-nvim-theme) | Colorscheme (GitHub Dark, matches Ghostty) | Startup |
+| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git signs for changed hunks | First file |
 | [mini.nvim](https://github.com/nvim-mini/mini.nvim) | Statusline | After startup |
 | [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua) | File explorer | First `<leader>e` or `nvim .` |
 | [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) | File icons | First `<leader>e`/`<leader>ff` or after startup |
@@ -46,6 +47,9 @@ There is no LSP setup yet.
 | `<leader>fk` | Keymaps |
 | `<C-h>` `<C-j>` `<C-k>` `<C-l>` | Move between windows |
 | `<S-h>` `<S-l>` | Previous / next buffer |
+| `]c` `[c` | Next / previous git hunk |
+| `<leader>hp` `<leader>hs` `<leader>hr` | Preview / stage / reset hunk |
+| `<leader>hb` | Toggle line blame |
 | `<Esc>` | Clear search highlights |
 | `<Esc><Esc>` | Leave terminal mode |
 

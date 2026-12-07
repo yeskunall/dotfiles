@@ -354,6 +354,51 @@ if not vim.g.loaded_nvim_treesitter then
   end, { nargs = "+", bang = true, bar = true, desc = "Install treesitter parsers" })
 end
 
+-- [[ Git signs ]]
+-- gitsigns draws added, changed, and removed lines in the sign column. It
+-- attaches per buffer, so it loads with the first file instead of at startup.
+pack { gh "lewis6991/gitsigns.nvim" }
+
+local gitsigns_dir =
+  vim.fs.joinpath(vim.fn.stdpath "data", "site", "pack", "core", "opt", "gitsigns.nvim")
+-- Keep its plugin scripts off 'runtimepath' until the first file.
+vim.opt.rtp:remove(gitsigns_dir)
+
+local gitsigns_ready = false
+local function setup_gitsigns()
+  if gitsigns_ready then return end
+  gitsigns_ready = true
+  vim.cmd.packadd "gitsigns.nvim"
+  require("gitsigns").setup()
+end
+
+local function git(action, ...)
+  setup_gitsigns()
+  require("gitsigns")[action](...)
+end
+
+vim.keymap.set("n", "]c", function() git("nav_hunk", "next") end, { desc = "Next hunk" })
+vim.keymap.set("n", "[c", function() git("nav_hunk", "prev") end, { desc = "Previous hunk" })
+vim.keymap.set("n", "<leader>hp", function() git "preview_hunk" end, { desc = "Preview hunk" })
+vim.keymap.set("n", "<leader>hs", function() git "stage_hunk" end, { desc = "Stage hunk" })
+vim.keymap.set("n", "<leader>hr", function() git "reset_hunk" end, { desc = "Reset hunk" })
+vim.keymap.set(
+  "n",
+  "<leader>hb",
+  function() git "toggle_current_line_blame" end,
+  { desc = "Toggle line blame" }
+)
+
+vim.api.nvim_create_autocmd("BufReadPost", {
+  desc = "Load gitsigns with the first file",
+  callback = function(ev)
+    if vim.bo[ev.buf].buftype ~= "" then return end
+    -- Signs only matter once the frame is drawn, so keep the setup off the
+    -- startup path; it runs as soon as the main loop gets to it.
+    vim.schedule(setup_gitsigns)
+  end,
+})
+
 local function treesitter_attach(buf, lang)
   if not vim.api.nvim_buf_is_valid(buf) then return false end
   if not vim.treesitter.language.add(lang) then return false end
