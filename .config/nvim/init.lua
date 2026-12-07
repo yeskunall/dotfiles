@@ -355,7 +355,13 @@ end
 local function toggle_files()
   setup_nvimtree()
   local path = vim.api.nvim_buf_get_name(0)
-  if vim.fn.filereadable(path) == 0 and vim.fn.isdirectory(path) == 0 then
+  if vim.fn.filereadable(path) == 1 then
+    -- A tree rooted at the working directory cannot reveal a file from another
+    -- project, so root it where the file lives; a file inside the working
+    -- directory keeps the existing root.
+    local dir = vim.fn.fnamemodify(path, ":h")
+    if vim.fn.stridx(dir, vim.fn.getcwd()) ~= 0 then path = dir end
+  elseif vim.fn.isdirectory(path) ~= 1 then
     -- Terminal buffers and unsaved files have names that are not paths.
     path = vim.fn.getcwd()
   end
