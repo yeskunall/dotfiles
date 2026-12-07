@@ -212,6 +212,110 @@ local function setup_icons()
   require("nvim-web-devicons").setup { default = true }
 end
 
+-- [[ Statusline ]]
+-- A segmented line: a colored mode block, then the branch, diff and
+-- diagnostics counts, then a muted right side. The GitHub Dark palette is
+-- repeated here because the statusline draws with its own highlight groups.
+local sl = {
+  bg = "#0d1117",
+  text = "#e6edf3",
+  muted = "#8b949e",
+  blue = "#58a6ff",
+  green = "#3fb950",
+  yellow = "#d29922",
+  red = "#ff7b72",
+  purple = "#bc8cff",
+  cyan = "#39c5cf",
+}
+
+local arrow = vim.fn.nr2char(0xe0b0) -- powerline right arrow
+local branch_icon = vim.fn.nr2char(0xe0a0) -- git branch
+
+local function sl_hl(name, fg, bg, bold)
+  vim.api.nvim_set_hl(0, name, { fg = fg, bg = bg, bold = bold })
+end
+
+-- Every group the statusline references is defined once, here: changing
+-- highlights while the statusline is evaluated makes Neovim redraw recursively.
+sl_hl("Statusline", sl.text, sl.bg, false)
+sl_hl("StatuslineNC", sl.muted, sl.bg, false)
+sl_hl("StatuslineText", sl.text, sl.bg, true)
+sl_hl("StatuslineMuted", sl.muted, sl.bg, false)
+sl_hl("StatuslineBranch", sl.purple, sl.bg, false)
+sl_hl("StatuslineAdd", sl.green, sl.bg, false)
+sl_hl("StatuslineChange", sl.yellow, sl.bg, false)
+sl_hl("StatuslineDelete", sl.red, sl.bg, false)
+sl_hl("StatuslineError", sl.red, sl.bg, false)
+sl_hl("StatuslineWarn", sl.yellow, sl.bg, false)
+
+-- mode key -> { label, highlight suffix, color }
+local sl_modes = {
+  n = { "NORMAL", "Normal", sl.blue },
+  i = { "INSERT", "Insert", sl.green },
+  v = { "VISUAL", "Visual", sl.purple },
+  V = { "V-LINE", "Visual", sl.purple },
+  ["\22"] = { "V-BLOCK", "Visual", sl.purple },
+  c = { "COMMAND", "Command", sl.yellow },
+  R = { "REPLACE", "Replace", sl.red },
+  t = { "TERM", "Term", sl.cyan },
+}
+for _, mode in pairs(sl_modes) do
+  sl_hl("StatuslineMode" .. mode[2], sl.bg, mode[3], true)
+  sl_hl("StatuslineSep" .. mode[2], mode[3], sl.bg, false)
+end
+
+-- Statusline text is a format string, so a literal % in a file name or count
+-- would otherwise escape the highlight that follows it.
+local function sl_part(group, text)
+  return "%#" .. group .. "#" .. tostring(text):gsub("%%", "%%%%") .. "%#StatuslineText#"
+end
+
+-- Only use icons once nvim-web-devicons is loaded; requiring it here would pull
+-- the plugin into startup through the first redraw.
+local function sl_icon()
+  local devicons = package.loaded["nvim-web-devicons"]
+  if not devicons then return "" end
+  return devicons.get_icon(vim.fn.expand "%:t", nil, { default = true }) or ""
+end
+
+local function statusline()
+  local mode = sl_modes[vim.api.nvim_get_mode().mode:sub(1, 1)] or { "OTHER", "Normal", sl.muted }
+  local name = vim.fn.expand "%:t"
+  local left = {
+    "%#StatuslineMode" .. mode[2] .. "#  " .. mode[1] .. "  %#StatuslineSep" .. mode[2] .. "#"
+      .. arrow
+      .. "%#StatuslineText# ",
+    sl_icon() .. " " .. (name ~= "" and name or "[No Name]"),
+    sl_part("StatuslineBranch", branch_icon .. " " .. (vim.b.gitsigns_head or "-")),
+  }
+
+  local diff = vim.b.gitsigns_status_dict or {}
+  if (diff.added or 0) > 0 then left[#left + 1] = sl_part("StatuslineAdd", "+" .. diff.added) end
+  if (diff.changed or 0) > 0 then left[#left + 1] = sl_part("StatuslineChange", "~" .. diff.changed) end
+  if (diff.removed or 0) > 0 then left[#left + 1] = sl_part("StatuslineDelete", "-" .. diff.removed) end
+
+  local diagnostics = vim.diagnostic.count(0)
+  if (diagnostics[1] or 0) > 0 then
+    left[#left + 1] = sl_part("StatuslineError", "E" .. diagnostics[1])
+  end
+  if (diagnostics[2] or 0) > 0 then
+    left[#left + 1] = sl_part("StatuslineWarn", "W" .. diagnostics[2])
+  end
+
+  local clients = vim.lsp.get_clients { bufnr = 0 }
+  if #clients > 0 then left[#left + 1] = sl_part("StatuslineMuted", clients[1].name) end
+
+  local lines = math.max(vim.fn.line "$", 1)
+  local right = {
+    sl_part("StatuslineMuted", vim.bo.fileencoding ~= "" and vim.bo.fileencoding or "utf-8"),
+    sl_part("StatuslineMuted", vim.bo.filetype ~= "" and vim.bo.filetype or "-"),
+    sl_part("StatuslineMuted", vim.fn.line "." .. ":" .. vim.fn.col "."),
+    sl_part("StatuslineMuted", math.floor(vim.fn.line "w0" / lines * 100) .. "%"),
+  }
+
+  return table.concat(left, "  ") .. "%=  " .. table.concat(right, "  ") .. " "
+end
+
 -- Icons and the statusline are not needed to draw the first frame. Set them up
 -- after startup; `laststatus=3` above keeps the layout stable until then.
 vim.api.nvim_create_autocmd("VimEnter", {
@@ -219,7 +323,10 @@ vim.api.nvim_create_autocmd("VimEnter", {
   callback = function()
     vim.schedule(function()
       setup_icons()
-      require("mini.statusline").setup { use_icons = vim.g.have_nerd_font }
+      require("mini.statusline").setup {
+        use_icons = vim.g.have_nerd_font,
+        content = { active = statusline },
+      }
     end)
   end,
 })
