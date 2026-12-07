@@ -109,6 +109,7 @@ zoxide = "0.10.0"
 "brew-cask:localsend" = { version = "latest", os = "macos" }
 "brew-cask:pen" = { version = "latest", os = "macos" }
 "brew-cask:raycast" = { version = "latest", os = "macos" }
+"brew-cask:rex-app" = { version = "latest", os = "macos" }
 "brew-cask:session-manager-plugin" = { version = "latest", os = "macos" }
 "brew-cask:tailscale-app" = { version = "latest", os = "macos" }
 "brew-cask:puremac" = { version = "latest", os = "macos" }
