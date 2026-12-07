@@ -47,6 +47,7 @@ rclone = "1.76.0"
 ripgrep = "15.2.0"
 ruby = "3.4.12"
 rumdl = "0.3.6"
+tree-sitter = "0.27.2"
 typst = "0.15.1"
 uv = "0.13.10"
 vale = "3.29.0"
@@ -109,6 +110,7 @@ zoxide = "0.10.0"
 "brew-cask:localsend" = { version = "latest", os = "macos" }
 "brew-cask:pen" = { version = "latest", os = "macos" }
 "brew-cask:raycast" = { version = "latest", os = "macos" }
+"brew-cask:rex-app" = { version = "latest", os = "macos" }
 "brew-cask:session-manager-plugin" = { version = "latest", os = "macos" }
 "brew-cask:tailscale-app" = { version = "latest", os = "macos" }
 "brew-cask:puremac" = { version = "latest", os = "macos" }
