@@ -178,9 +178,20 @@ else
 end
 
 -- [[ Icons and statusline ]]
--- mini.icons supplies the glyphs used by the explorer and statusline, and
--- mocks nvim-web-devicons for plugins that expect it.
+-- mini.icons supplies the glyphs used by the explorer, telescope, and
+-- statusline, and mocks nvim-web-devicons for plugins that expect it.
 pack { gh "nvim-mini/mini.nvim" }
+
+-- Telescope and its plenary dependency; loaded on first use.
+pack { gh "nvim-lua/plenary.nvim", gh "nvim-telescope/telescope.nvim" }
+
+local telescope_dir =
+  vim.fs.joinpath(vim.fn.stdpath "data", "site", "pack", "core", "opt", "telescope.nvim")
+local plenary_dir =
+  vim.fs.joinpath(vim.fn.stdpath "data", "site", "pack", "core", "opt", "plenary.nvim")
+-- Keep their plugin scripts off 'runtimepath' until the picker is opened.
+vim.opt.rtp:remove(telescope_dir)
+vim.opt.rtp:remove(plenary_dir)
 
 local icons_ready = false
 local function setup_icons()
@@ -249,6 +260,47 @@ vim.api.nvim_create_autocmd("BufEnter", {
     end)
   end,
 })
+
+-- [[ Telescope ]]
+-- The picker loads on first use; it is not needed to draw the first frame.
+local telescope_ready = false
+local function setup_telescope()
+  if telescope_ready then return end
+  telescope_ready = true
+  setup_icons()
+  vim.cmd.packadd "plenary.nvim"
+  vim.cmd.packadd "telescope.nvim"
+  require("telescope").setup {
+    defaults = {
+      prompt_prefix = "  ",
+      selection_caret = " ",
+      path_display = { "smart" },
+      file_ignore_patterns = { "%.git/" },
+    },
+  }
+end
+
+local function telescope(builtin, opts)
+  setup_telescope()
+  require("telescope.builtin")[builtin](opts)
+end
+
+vim.keymap.set(
+  "n",
+  "<leader>ff",
+  function() telescope("find_files", { hidden = true }) end,
+  { desc = "Find files" }
+)
+vim.keymap.set(
+  "n",
+  "<leader>fg",
+  function() telescope("live_grep", { additional_args = { "--hidden", "--glob", "!.git/*" } }) end,
+  { desc = "Live grep" }
+)
+vim.keymap.set("n", "<leader>fb", function() telescope "buffers" end, { desc = "Buffers" })
+vim.keymap.set("n", "<leader>fh", function() telescope "help_tags" end, { desc = "Help tags" })
+vim.keymap.set("n", "<leader>fr", function() telescope "oldfiles" end, { desc = "Recent files" })
+vim.keymap.set("n", "<leader>fk", function() telescope "keymaps" end, { desc = "Keymaps" })
 
 -- [[ Treesitter ]]
 -- `main` builds parsers with the `tree-sitter` CLI; the legacy `master` branch

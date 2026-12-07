@@ -8,6 +8,7 @@ everything lives in this repo and is meant to be read top to bottom.
 
 - Neovim 0.12+ (uses the built-in `vim.pack` plugin manager)
 - `git`
+- `rg` and `fd` for telescope's live grep and file finder
 - A Nerd Font in the terminal (OpenMono Nerd)
 - `tree-sitter` CLI (0.26.1 or later) and a C compiler, for building parsers
 
@@ -25,6 +26,8 @@ Installed and pinned by `vim.pack`; the revisions live in
 | [github-nvim-theme](https://github.com/projekt0n/github-nvim-theme) | Colorscheme (GitHub Dark, matches Ghostty) | Startup |
 | [mini.nvim](https://github.com/nvim-mini/mini.nvim) | Icons, file explorer, statusline | After startup (icons, statusline); first `<leader>e` (files) |
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) (`main`) | Syntax highlighting | First buffer; parsers install on demand |
+| [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) | Fuzzy finder (files, grep, buffers, help, keymaps) | First `<leader>ff`/`<leader>fg`/`<leader>fb`/`<leader>fh`/`<leader>fr`/`<leader>fk` |
+| [plenary.nvim](https://github.com/nvim-lua/plenary.nvim) | Telescope dependency | With telescope |
 
 There is no LSP setup yet.
 
@@ -33,6 +36,12 @@ There is no LSP setup yet.
 | Key | Action |
 | --- | --- |
 | `<leader>e` | Toggle the file explorer |
+| `<leader>ff` | Find files |
+| `<leader>fg` | Live grep |
+| `<leader>fb` | Buffers |
+| `<leader>fh` | Help tags |
+| `<leader>fr` | Recent files |
+| `<leader>fk` | Keymaps |
 | `<C-h>` `<C-j>` `<C-k>` `<C-l>` | Move between windows |
 | `<S-h>` `<S-l>` | Previous / next buffer |
 | `<Esc>` | Clear search highlights |
