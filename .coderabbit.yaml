@@ -29,8 +29,5 @@ reviews:
   poem: true
   review_details: true
 
-  path_filters:
-    - "!.config/nvim/lazy-lock.json"
-
 chat:
   auto_reply: false
