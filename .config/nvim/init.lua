@@ -1,2 +1,340 @@
--- bootstrap lazy.nvim, LazyVim and your plugins
-require "config.lazy"
+-- Hand-written Neovim config inspired by kickstart.nvim
+-- (https://github.com/nvim-lua/kickstart.nvim). Plugins are installed and
+-- managed by the built-in `vim.pack` (`:help vim.pack`), so there is no plugin
+-- manager to bootstrap.
+
+-- Cache compiled Lua modules between runs.
+vim.loader.enable()
+
+-- Built-in and system plugins this config does not use; skipping their
+-- `plugin/` scripts shortens startup.
+for _, name in ipairs {
+  "gzip", "tar", "zip", "matchit", "spellfile", "tohtml", "2html_plugin",
+  "getscript", "getscriptPlugin", "logipat", "rrhelper", "vimball",
+  "vimballPlugin", "tutor", "rplugin", "zipPlugin", "tarPlugin", "fzf",
+} do
+  vim.g["loaded_" .. name] = 1
+end
+
+-- The terminal uses OpenMono Nerd, so plugins may use icon glyphs.
+vim.g.have_nerd_font = true
+
+-- Leader keys must be set before any mapping is created.
+vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
+
+-- [[ Options ]]
+
+vim.o.number = true
+vim.o.relativenumber = true
+
+vim.o.mouse = "a"
+vim.o.showmode = false
+vim.o.termguicolors = true
+vim.o.winborder = "rounded"
+
+-- Sync with the system clipboard after startup, where it cannot delay it.
+vim.schedule(function() vim.o.clipboard = "unnamedplus" end)
+
+vim.o.breakindent = true
+vim.o.undofile = true
+vim.o.cursorline = true
+
+-- Case-insensitive search unless the pattern has capitals or \C.
+vim.o.ignorecase = true
+vim.o.smartcase = true
+
+vim.o.signcolumn = "yes"
+vim.o.updatetime = 250
+vim.o.timeoutlen = 300
+
+vim.o.splitright = true
+vim.o.splitbelow = true
+
+-- Show whitespace so indentation mistakes are visible.
+vim.o.list = true
+vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+
+-- Preview substitutions as they are typed.
+vim.o.inccommand = "split"
+
+vim.o.scrolloff = 4
+vim.o.confirm = true
+vim.o.wrap = false
+vim.o.laststatus = 3
+vim.opt.fillchars = { eob = " " }
+vim.opt.shortmess:append "I"
+
+-- Match the 2-space style used across the dotfiles.
+vim.o.expandtab = true
+vim.o.tabstop = 2
+vim.o.softtabstop = 2
+vim.o.shiftwidth = 2
+
+-- mini.files replaces netrw, so do not pay for netrw at startup.
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
+-- [[ Keymaps & autocommands ]]
+
+vim.keymap.set(
+  "n",
+  "<Esc>",
+  "<cmd>nohlsearch<CR>",
+  { desc = "Clear search highlights" }
+)
+
+vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "Focus window left" })
+vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Focus window right" })
+vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Focus window down" })
+vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Focus window up" })
+
+vim.keymap.set("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
+vim.keymap.set("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
+
+-- Friendlier alternative to <C-\><C-n>.
+vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal" })
+
+-- Keep the cursorline on the focused window only.
+vim.api.nvim_create_autocmd({ "InsertLeave", "WinEnter" }, {
+  callback = function()
+    if vim.w.auto_cursorline then
+      vim.wo.cursorline = true
+      vim.w.auto_cursorline = nil
+    end
+  end,
+})
+vim.api.nvim_create_autocmd({ "InsertEnter", "WinLeave" }, {
+  callback = function()
+    if vim.wo.cursorline then
+      vim.w.auto_cursorline = true
+      vim.wo.cursorline = false
+    end
+  end,
+})
+
+vim.api.nvim_create_autocmd("TextYankPost", {
+  desc = "Highlight when yanking text",
+  group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
+  callback = function() vim.hl.on_yank() end,
+})
+
+-- [[ Plugins ]]
+
+local function gh(repo) return "https://github.com/" .. repo end
+
+-- Install plugins into `opt/` and add them to 'runtimepath' without sourcing
+-- their `plugin/` scripts. `require()` works immediately; the rest of each
+-- plugin is loaded by the callers below, only when it is needed.
+local function pack(specs, opts)
+  opts = vim.tbl_extend("force", { load = false, confirm = false }, opts or {})
+  vim.pack.add(specs, opts)
+end
+
+-- Parsers are versioned separately from the plugin, so rebuild them whenever
+-- nvim-treesitter itself is installed or updated. Register this before the
+-- first `vim.pack.add()`: the first call installs every plugin listed in
+-- `nvim-pack-lock.json`, including nvim-treesitter, so the install event would
+-- otherwise fire before this hook exists.
+vim.api.nvim_create_autocmd("PackChanged", {
+  callback = function(ev)
+    local kind = ev.data.kind
+    if ev.data.spec.name ~= "nvim-treesitter" then return end
+    if kind ~= "install" and kind ~= "update" then return end
+    if not ev.data.active then vim.cmd.packadd "nvim-treesitter" end
+    vim.cmd "TSUpdate"
+  end,
+})
+
+-- [[ Colorscheme ]]
+-- The one plugin that has to load during startup: a colorscheme applied after
+-- the first redraw would flash the default theme. GitHub Dark matches the
+-- Ghostty theme in `.config/ghostty/themes/github-dark`.
+pack { gh "projekt0n/github-nvim-theme" }
+local theme_compiled = vim.fs.joinpath(
+  vim.fn.stdpath "cache",
+  "github-theme",
+  "github_dark_default_compiled"
+)
+local theme_plugin =
+  vim.fs.joinpath(vim.fn.stdpath "data", "site", "pack", "core", "opt", "github-nvim-theme")
+local theme_chunk = loadfile(theme_compiled)
+local plugin_mtime = vim.fn.getftime(vim.fs.joinpath(theme_plugin, ".git"))
+local compiled_mtime = vim.fn.getftime(theme_compiled)
+if theme_chunk and (plugin_mtime == -1 or compiled_mtime >= plugin_mtime) then
+  -- The plugin writes this compiled chunk on first use; use it only while it
+  -- is at least as new as the plugin's .git, so an update recompiles.
+  theme_chunk()
+  require("github-theme.autocmds").set_autocmds()
+else
+  require("github-theme").setup { theme = "github_dark_default" }
+  vim.cmd.colorscheme "github_dark_default"
+end
+
+-- [[ Icons and statusline ]]
+-- mini.icons supplies the glyphs used by the explorer and statusline, and
+-- mocks nvim-web-devicons for plugins that expect it.
+pack { gh "nvim-mini/mini.nvim" }
+
+local icons_ready = false
+local function setup_icons()
+  if icons_ready then return end
+  icons_ready = true
+  require("mini.icons").setup()
+  MiniIcons.mock_nvim_web_devicons()
+end
+
+-- Icons and the statusline are not needed to draw the first frame. Set them up
+-- after startup; `laststatus=3` above keeps the layout stable until then.
+vim.api.nvim_create_autocmd("VimEnter", {
+  once = true,
+  callback = function()
+    vim.schedule(function()
+      setup_icons()
+      require("mini.statusline").setup { use_icons = vim.g.have_nerd_font }
+    end)
+  end,
+})
+
+-- [[ File explorer ]]
+-- mini.files, loaded on first use.
+local minifiles_ready = false
+local function setup_minifiles()
+  if minifiles_ready then return false end
+  minifiles_ready = true
+  setup_icons()
+  require("mini.files").setup()
+  return true
+end
+
+local function toggle_files()
+  local MiniFiles = require "mini.files"
+
+  -- `close()` returns true when it closed, false when the user declined, and
+  -- nil when no explorer was open. Only the last case should open one.
+  if MiniFiles.close() ~= nil then return end
+
+  setup_minifiles()
+  local path = vim.api.nvim_buf_get_name(0)
+  if vim.fn.filereadable(path) == 0 and vim.fn.isdirectory(path) == 0 then
+    -- Terminal buffers and unsaved files have names that are not paths.
+    path = vim.fn.getcwd()
+  end
+  MiniFiles.open(path, false)
+end
+vim.keymap.set("n", "<leader>e", toggle_files, { desc = "Toggle explorer" })
+
+-- netrw is disabled above, so `nvim .` would otherwise show an empty buffer.
+-- Load mini.files only when a directory is opened; file sessions stay lazy.
+vim.api.nvim_create_autocmd("BufEnter", {
+  callback = function(ev)
+    local path = vim.api.nvim_buf_get_name(ev.buf)
+    if vim.fn.isdirectory(path) ~= 1 then return end
+    -- When setup already ran, its own directory handler opens the explorer.
+    if not setup_minifiles() then return end
+    -- Mirror mini.files' own directory preparation, which does not run for the
+    -- event that triggered this setup.
+    vim.b[ev.buf].minifiles_processed_dir = true
+    vim.bo[ev.buf].bufhidden = "wipe"
+    vim.schedule(function()
+      if vim.api.nvim_get_current_buf() == ev.buf then
+        require("mini.files").open(path, false)
+      end
+    end)
+  end,
+})
+
+-- [[ Treesitter ]]
+-- `main` builds parsers with the `tree-sitter` CLI; the legacy `master` branch
+-- compiles them itself. Parsers install on demand the first time a language is
+-- opened, so none of this costs startup time.
+--
+-- The `plugin/` scripts (commands, filetype aliases, query predicates) stay off
+-- 'runtimepath' until the first buffer, so an empty session does not pay for
+-- them; the wrappers below keep the commands usable.
+pack(
+  { { src = gh "nvim-treesitter/nvim-treesitter", version = "main" } },
+  { load = false }
+)
+
+local ts_dir =
+  vim.fs.joinpath(vim.fn.stdpath "data", "site", "pack", "core", "opt", "nvim-treesitter")
+-- A fresh install may have loaded the plugin already (PackChanged); keep its
+-- directory on rtp so its commands can require their modules. On a normal
+-- start, remove it and load it with the first buffer.
+if not vim.g.loaded_nvim_treesitter then vim.opt.rtp:remove(ts_dir) end
+
+local treesitter_ready = false
+local function load_treesitter()
+  if treesitter_ready then return end
+  treesitter_ready = true
+  vim.opt.rtp:append(ts_dir)
+  vim.cmd.packadd "nvim-treesitter"
+end
+
+-- On the first session after a fresh install the plugin may already be loaded
+-- by the PackChanged hook, so its commands exist. Defining wrappers then would
+-- shadow them and recurse when the wrapper re-invokes the command.
+if not vim.g.loaded_nvim_treesitter then
+  vim.api.nvim_create_user_command("TSUpdate", function(args)
+    load_treesitter()
+    vim.cmd("TSUpdate " .. args.args)
+  end, { nargs = "*", bar = true, desc = "Update treesitter parsers" })
+  vim.api.nvim_create_user_command("TSInstall", function(args)
+    load_treesitter()
+    vim.cmd("TSInstall" .. (args.bang and "!" or "") .. " " .. args.args)
+  end, { nargs = "+", bang = true, bar = true, desc = "Install treesitter parsers" })
+end
+
+local function treesitter_attach(buf, lang)
+  if not vim.api.nvim_buf_is_valid(buf) then return false end
+  if not vim.treesitter.language.add(lang) then return false end
+  vim.treesitter.start(buf, lang)
+  return true
+end
+
+local pending_parsers = {}
+
+vim.api.nvim_create_autocmd("FileType", {
+  desc = "Enable treesitter highlighting, installing the parser if needed",
+  callback = function(ev)
+    local buf, filetype = ev.buf, ev.match
+    load_treesitter()
+    local lang = vim.treesitter.language.get_lang(filetype)
+    if not lang then return end
+
+    -- Try the parsers Neovim already has first. `get_installed()` only looks
+    -- in `<data>/site/parser`, so bundled languages such as lua and vim would
+    -- otherwise be downloaded and rebuilt even though `language.add()` works.
+    if treesitter_attach(buf, lang) then return end
+
+    local TS = require "nvim-treesitter"
+    if vim.tbl_contains(TS.get_available(), lang) then
+      -- Build the parser once per language. A second install while one is in
+      -- flight makes nvim-treesitter block in vim.wait(), so queue the buffer
+      -- on the first build instead.
+      local waiting = pending_parsers[lang]
+      if waiting then
+        waiting[#waiting + 1] = { buf = buf, filetype = filetype }
+        return
+      end
+
+      waiting = { { buf = buf, filetype = filetype } }
+      pending_parsers[lang] = waiting
+      TS.install(lang):await(function()
+        pending_parsers[lang] = nil
+        -- Parsers land in `<data>/site`, which a fresh session's cached
+        -- runtime path may not include yet, so refresh it before attaching.
+        vim.o.rtp = vim.o.rtp
+        vim.schedule(function()
+          for _, item in ipairs(waiting) do
+            local valid = vim.api.nvim_buf_is_valid(item.buf)
+            if valid and vim.bo[item.buf].filetype == item.filetype then
+              treesitter_attach(item.buf, lang)
+            end
+          end
+        end)
+      end)
+    end
+  end,
+})
