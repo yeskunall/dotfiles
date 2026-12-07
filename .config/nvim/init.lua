@@ -285,7 +285,7 @@ local function statusline()
     "%#StatuslineMode" .. mode[2] .. "#  " .. mode[1] .. "  %#StatuslineSep" .. mode[2] .. "#"
       .. arrow
       .. "%#StatuslineText# ",
-    sl_icon() .. " " .. (name ~= "" and name or "[No Name]"),
+    sl_part("StatuslineText", sl_icon() .. " " .. (name ~= "" and name or "[No Name]")),
     sl_part("StatuslineBranch", branch_icon .. " " .. (vim.b.gitsigns_head or "-")),
   }
 
