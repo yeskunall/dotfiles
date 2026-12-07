@@ -496,7 +496,7 @@ vim.keymap.set(
   { desc = "Toggle line blame" }
 )
 
-vim.api.nvim_create_autocmd("BufReadPost", {
+vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
   desc = "Load gitsigns with the first file",
   callback = function(ev)
     if vim.bo[ev.buf].buftype ~= "" then return end
