@@ -234,6 +234,28 @@ killall TextEdit 2>/dev/null || true
 # Turn off font smoothing
 defaults write NSGlobalDomain "AppleFontSmoothing" -int 0
 
+#  _______
+# /       \
+# $$$$$$$  |  ______   __    __
+# $$ |__$$ | /      \ /  \  /  |
+# $$    $$< /$$$$$$  |$$  \/$$/
+# $$$$$$$  |$$    $$ | $$  $$<
+# $$ |  $$ |$$$$$$$$/  /$$$$  \
+# $$ |  $$ |$$       |/$$/ $$  |
+# $$/   $$/  $$$$$$$/ $$/   $$/
+
+defaults write com.superlogical.rex "rex.agents.names-sessions" -bool false
+defaults write com.superlogical.rex "Workspace.activityGrouping" -string "priority"
+defaults write com.superlogical.rex "Workspace.appearance" -string "dark"
+defaults write com.superlogical.rex "Workspace.interfaceStyle" -string "blendTheme"
+defaults write com.superlogical.rex "Workspace.darkThemeID" -string "phosphor-archive"
+defaults write com.superlogical.rex "Workspace.lightThemeID" -string "merino-light"
+defaults write com.superlogical.rex "Workspace.sidebarPosition" -string "left"
+defaults write com.superlogical.rex "Workspace.sidebarCollapsed" -bool false
+defaults write com.superlogical.rex "Workspace.tabBarEdge" -string "bottom"
+defaults write com.superlogical.rex "Workspace.tabStyle" -string "horizontal"
+defaults write com.superlogical.rex "Workspace.tabIconTintMode" -string "off"
+
 #  __       __  __
 # /  \     /  |/  |
 # $$  \   /$$ |$$/   _______   _______
