@@ -168,7 +168,7 @@ if theme_chunk and (plugin_mtime == -1 or compiled_mtime >= plugin_mtime) then
   require("github-theme.autocmds").set_autocmds()
 else
   -- Compile only the active theme. `require("github-theme").setup()` compiles
-  -- all 16 themes on first use, which costs ~20 ms of a cold start.
+  -- all 11 themes on first use, which costs ~20 ms of a cold start.
   local config = require "github-theme.config"
   config.set_theme "github_dark_default"
   require("github-theme.lib.compiler").compile { theme = "github_dark_default" }
