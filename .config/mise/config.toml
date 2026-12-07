@@ -99,6 +99,7 @@ zoxide = "0.10.0"
 
 "brew-cask:1password" = { version = "latest", os = "macos" }
 "brew-cask:1password-cli" = { version = "latest", os = "macos" }
+"brew-cask:amp-app" = { version = "latest", os = "macos" }
 "brew-cask:beeper" = { version = "latest", os = "macos" }
 "brew-cask:blender" = { version = "latest", os = "macos" }
 "brew-cask:brave-browser@nightly" = { version = "latest", os = "macos" }
