@@ -1,7 +1,7 @@
 import type { PluginAPI } from "@ampcode/plugin"
 
 export const description =
-  "Adds bro: when the user says \"bro\", Amp restates its last reply in plain language without jargon."
+  'When the user says "bro", Amp restates its last reply in plain language without jargon.'
 
 const INSTRUCTION = [
   "The user said \"bro\".",
