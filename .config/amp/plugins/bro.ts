@@ -11,7 +11,7 @@ const INSTRUCTION = [
 
 export default function (amp: PluginAPI) {
   amp.on("agent.start", (event) => {
-    if (!/^\s*bro[\s.!?,]*$/i.test(event.message)) {
+    if (!/^\s*bro\b/i.test(event.message)) {
       return
     }
 
