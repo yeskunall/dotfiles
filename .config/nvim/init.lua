@@ -354,18 +354,28 @@ end
 
 local function toggle_files()
   setup_nvimtree()
+  local api = require "nvim-tree.api"
   local path = vim.api.nvim_buf_get_name(0)
   if vim.fn.filereadable(path) == 1 then
-    -- A tree rooted at the working directory cannot reveal a file from another
-    -- project, so root it where the file lives; a file inside the working
-    -- directory keeps the existing root.
+    -- nvim-tree drops a path that is not a directory, so an explorer left on
+    -- another project keeps that root and cannot reveal this file. Keep the
+    -- existing root when it already contains the file, which preserves its
+    -- expanded folders; otherwise pass a directory so the tree re-roots: the
+    -- working directory when it holds the file, the file's own directory when
+    -- it does not.
     local dir = vim.fn.fnamemodify(path, ":h")
-    if vim.fn.stridx(dir, vim.fn.getcwd()) ~= 0 then path = dir end
+    local function within(parent, child)
+      return child == parent or vim.fn.stridx(child, parent .. "/") == 0
+    end
+    local ok, root = pcall(function() return api.tree.get_nodes().absolute_path end)
+    if not (ok and root and within(root, dir)) then
+      path = within(vim.fn.getcwd(), dir) and vim.fn.getcwd() or dir
+    end
   elseif vim.fn.isdirectory(path) ~= 1 then
     -- Terminal buffers and unsaved files have names that are not paths.
     path = vim.fn.getcwd()
   end
-  require("nvim-tree.api").tree.toggle { path = path, find_file = true }
+  api.tree.toggle { path = path, find_file = true }
 end
 vim.keymap.set("n", "<leader>e", toggle_files, { desc = "Toggle explorer" })
 
