@@ -245,9 +245,20 @@ defaults write NSGlobalDomain "AppleFontSmoothing" -int 0
 # $$/   $$/  $$$$$$$/ $$/   $$/
 
 defaults write com.superlogical.rex "rex.agents.names-sessions" -bool false
+defaults write com.superlogical.rex "rex.developer-mode-enabled" -bool true
 defaults write com.superlogical.rex "Workspace.activityGrouping" -string "priority"
 defaults write com.superlogical.rex "Workspace.appearance" -string "dark"
 defaults write com.superlogical.rex "Workspace.interfaceStyle" -string "blendTheme"
+defaults write com.superlogical.rex "Workspace.animationStyle" -string "snappy"
+defaults write com.superlogical.rex "Workspace.cursorShader" -string "sweep"
+defaults write com.superlogical.rex "Workspace.cursorShadersEnabled" -bool false
+defaults write com.superlogical.rex "Workspace.experiments.isAdvancedAppearanceEnabled" -bool true
+defaults write com.superlogical.rex "Workspace.launchKeyboardLayoutID" -string "com.apple.keylayout.Canadian"
+defaults write com.superlogical.rex "Workspace.paneDensity" -string "comfortable"
+defaults write com.superlogical.rex "Workspace.prefersSampledPaneRim" -bool true
+defaults write com.superlogical.rex "Workspace.programActivityStatusPreferences" -data 7b22776f726b696e67223a7b2273686f77734e6f74696669636174696f6e223a747275652c22626164676573446f636b49636f6e223a747275652c22736f756e64223a226c6f6164696e67222c2273686f7773496e54616273223a747275652c226973456e61626c6564223a747275652c22706c617973536f756e64223a747275657d7d
+defaults write com.superlogical.rex "Workspace.toolbarBehavior" -string "alwaysShow"
+defaults write com.superlogical.rex "Workspace.usesPaneGlass" -bool true
 defaults write com.superlogical.rex "Workspace.darkThemeID" -string "phosphor-archive"
 defaults write com.superlogical.rex "Workspace.lightThemeID" -string "merino-light"
 defaults write com.superlogical.rex "Workspace.sidebarPosition" -string "left"
@@ -255,6 +266,21 @@ defaults write com.superlogical.rex "Workspace.sidebarCollapsed" -bool false
 defaults write com.superlogical.rex "Workspace.tabBarEdge" -string "bottom"
 defaults write com.superlogical.rex "Workspace.tabStyle" -string "horizontal"
 defaults write com.superlogical.rex "Workspace.tabIconTintMode" -string "off"
+defaults write com.superlogical.rex "Workspace.tabsFillAvailableSpace" -bool false
+defaults write com.superlogical.rex "Workspace.terminalAllowsLigatures" -bool true
+defaults write com.superlogical.rex "Workspace.terminalCopyOnSelect" -bool true
+defaults write com.superlogical.rex "Workspace.terminalCursorBlinkIntervalMilliseconds" -int 250
+defaults write com.superlogical.rex "Workspace.terminalCursorBlinkUsesCustomInterval" -bool false
+defaults write com.superlogical.rex "Workspace.terminalCursorStyle" -string "block"
+defaults write com.superlogical.rex "Workspace.terminalCursorStyleForced" -bool false
+defaults write com.superlogical.rex "Workspace.terminalFontName" -string "OpenMono Nerd"
+defaults write com.superlogical.rex "Workspace.terminalFontPointSize" -float 13
+defaults write com.superlogical.rex "Workspace.terminalFontSmoothing" -bool false
+defaults write com.superlogical.rex "Workspace.terminalOptionKeyBehavior" -string "automatic"
+defaults write com.superlogical.rex "Workspace.terminalSelectionForeground" -string "theme"
+defaults write com.superlogical.rex "Workspace.terminalUsesBoldFace" -bool true
+defaults write com.superlogical.rex "Workspace.terminalUsesDisplayP3" -bool true
+defaults write com.superlogical.rex "Workspace.terminalUsesItalicFace" -bool true
 
 #  __       __  __
 # /  \     /  |/  |
