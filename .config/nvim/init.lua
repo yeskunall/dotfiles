@@ -167,8 +167,14 @@ if theme_chunk and (plugin_mtime == -1 or compiled_mtime >= plugin_mtime) then
   theme_chunk()
   require("github-theme.autocmds").set_autocmds()
 else
-  require("github-theme").setup { theme = "github_dark_default" }
-  vim.cmd.colorscheme "github_dark_default"
+  -- Compile only the active theme. `require("github-theme").setup()` compiles
+  -- all 16 themes on first use, which costs ~20 ms of a cold start.
+  local config = require "github-theme.config"
+  config.set_theme "github_dark_default"
+  require("github-theme.lib.compiler").compile { theme = "github_dark_default" }
+  local chunk = loadfile(theme_compiled)
+  if chunk then chunk() end
+  require("github-theme.autocmds").set_autocmds()
 end
 
 -- [[ Icons and statusline ]]
