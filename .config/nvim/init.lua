@@ -178,9 +178,9 @@ else
 end
 
 -- [[ Icons and statusline ]]
--- mini.icons supplies the glyphs used by the explorer, telescope, and
--- statusline, and mocks nvim-web-devicons for plugins that expect it.
-pack { gh "nvim-mini/mini.nvim" }
+-- nvim-web-devicons supplies file icons for nvim-tree, telescope, and the
+-- statusline.
+pack { gh "nvim-mini/mini.nvim", gh "nvim-tree/nvim-web-devicons" }
 
 -- Telescope and its plenary dependency; loaded on first use.
 pack { gh "nvim-lua/plenary.nvim", gh "nvim-telescope/telescope.nvim" }
@@ -193,12 +193,23 @@ local plenary_dir =
 vim.opt.rtp:remove(telescope_dir)
 vim.opt.rtp:remove(plenary_dir)
 
+-- nvim-tree and its icons; loaded on first use.
+pack { gh "nvim-tree/nvim-tree.lua" }
+
+local nvimtree_dir =
+  vim.fs.joinpath(vim.fn.stdpath "data", "site", "pack", "core", "opt", "nvim-tree.lua")
+local devicons_dir =
+  vim.fs.joinpath(vim.fn.stdpath "data", "site", "pack", "core", "opt", "nvim-web-devicons")
+-- Keep their plugin scripts off 'runtimepath' until the explorer is opened.
+vim.opt.rtp:remove(nvimtree_dir)
+vim.opt.rtp:remove(devicons_dir)
+
 local icons_ready = false
 local function setup_icons()
   if icons_ready then return end
   icons_ready = true
-  require("mini.icons").setup()
-  MiniIcons.mock_nvim_web_devicons()
+  vim.cmd.packadd "nvim-web-devicons"
+  require("nvim-web-devicons").setup { default = true }
 end
 
 -- Icons and the statusline are not needed to draw the first frame. Set them up
@@ -214,48 +225,47 @@ vim.api.nvim_create_autocmd("VimEnter", {
 })
 
 -- [[ File explorer ]]
--- mini.files, loaded on first use.
-local minifiles_ready = false
-local function setup_minifiles()
-  if minifiles_ready then return false end
-  minifiles_ready = true
+-- nvim-tree, loaded on first use.
+local nvimtree_ready = false
+local function setup_nvimtree()
+  if nvimtree_ready then return false end
+  nvimtree_ready = true
   setup_icons()
-  require("mini.files").setup()
+  vim.cmd.packadd "nvim-tree.lua"
+  require("nvim-tree").setup {
+    disable_netrw = true,
+    hijack_netrw = true,
+    hijack_directories = { enable = true, auto_open = true },
+    view = { width = 32 },
+    renderer = { group_empty = true },
+    git = { enable = true, ignore = false },
+    filters = { dotfiles = false, git_ignored = false },
+    update_focused_file = { enable = true },
+  }
   return true
 end
 
 local function toggle_files()
-  local MiniFiles = require "mini.files"
-
-  -- `close()` returns true when it closed, false when the user declined, and
-  -- nil when no explorer was open. Only the last case should open one.
-  if MiniFiles.close() ~= nil then return end
-
-  setup_minifiles()
+  setup_nvimtree()
   local path = vim.api.nvim_buf_get_name(0)
   if vim.fn.filereadable(path) == 0 and vim.fn.isdirectory(path) == 0 then
     -- Terminal buffers and unsaved files have names that are not paths.
     path = vim.fn.getcwd()
   end
-  MiniFiles.open(path, false)
+  require("nvim-tree.api").tree.toggle { path = path, find_file = true }
 end
 vim.keymap.set("n", "<leader>e", toggle_files, { desc = "Toggle explorer" })
 
 -- netrw is disabled above, so `nvim .` would otherwise show an empty buffer.
--- Load mini.files only when a directory is opened; file sessions stay lazy.
+-- nvim-tree's hijack opens the explorer; load it only for directory sessions.
 vim.api.nvim_create_autocmd("BufEnter", {
   callback = function(ev)
     local path = vim.api.nvim_buf_get_name(ev.buf)
     if vim.fn.isdirectory(path) ~= 1 then return end
-    -- When setup already ran, its own directory handler opens the explorer.
-    if not setup_minifiles() then return end
-    -- Mirror mini.files' own directory preparation, which does not run for the
-    -- event that triggered this setup.
-    vim.b[ev.buf].minifiles_processed_dir = true
-    vim.bo[ev.buf].bufhidden = "wipe"
+    if not setup_nvimtree() then return end
     vim.schedule(function()
       if vim.api.nvim_get_current_buf() == ev.buf then
-        require("mini.files").open(path, false)
+        require("nvim-tree.api").tree.open { path = path, find_file = true }
       end
     end)
   end,

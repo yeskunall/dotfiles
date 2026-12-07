@@ -24,7 +24,9 @@ Installed and pinned by `vim.pack`; the revisions live in
 | Plugin | Provides | Loaded |
 | --- | --- | --- |
 | [github-nvim-theme](https://github.com/projekt0n/github-nvim-theme) | Colorscheme (GitHub Dark, matches Ghostty) | Startup |
-| [mini.nvim](https://github.com/nvim-mini/mini.nvim) | Icons, file explorer, statusline | After startup (icons, statusline); first `<leader>e` (files) |
+| [mini.nvim](https://github.com/nvim-mini/mini.nvim) | Statusline | After startup |
+| [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua) | File explorer | First `<leader>e` or `nvim .` |
+| [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) | File icons | First `<leader>e`/`<leader>ff` or after startup |
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) (`main`) | Syntax highlighting | First buffer; parsers install on demand |
 | [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) | Fuzzy finder (files, grep, buffers, help, keymaps) | First `<leader>ff`/`<leader>fg`/`<leader>fb`/`<leader>fh`/`<leader>fr`/`<leader>fk` |
 | [plenary.nvim](https://github.com/nvim-lua/plenary.nvim) | Telescope dependency | With telescope |
