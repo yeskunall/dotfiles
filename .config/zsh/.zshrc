@@ -34,6 +34,7 @@ source "${XDG_CONFIG_HOME}/zinit/plugins.zsh";
 [[ -d "${XDG_DATA_HOME}/zsh/completions" ]] || mkdir -p "${XDG_DATA_HOME}/zsh/completions";
 fpath=("${XDG_DATA_HOME}/zsh/completions" $fpath);
 
+# Rex ships its own completions
 if (( $+commands[rex] )); then
   _rex_completion="${XDG_DATA_HOME}/zsh/completions/_rex";
   if [[ ! -s "$_rex_completion" || "$_rex_completion" -ot "${commands[rex]}" ]]; then
