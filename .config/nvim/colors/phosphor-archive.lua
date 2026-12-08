@@ -1,9 +1,3 @@
--- Rex "Phosphor Archive" for Neovim.
---
--- Colors come from Rex's SuperDesignTokens bundle: the terminal ANSI palette and
--- the semantic UI tokens for the same theme. Tweak the palette below first; the
--- groups are written in terms of these names so the theme stays coherent.
-
 vim.o.background = "dark"
 vim.cmd "hi clear"
 if vim.g.syntax_on then vim.cmd "syntax reset" end
