@@ -72,8 +72,8 @@ hl("FoldColumn", { fg = p.text_tertiary, bg = p.bg })
 hl("Folded", { fg = p.text_secondary, bg = p.raised })
 hl("WinSeparator", { fg = p.border })
 link("VertSplit", "WinSeparator")
-hl("StatusLine", { fg = p.text, bg = p.raised })
-hl("StatusLineNC", { fg = p.text_tertiary, bg = p.bg })
+hl("StatusLine", { fg = p.text, bg = p.bg_pane })
+hl("StatusLineNC", { fg = p.text_secondary, bg = p.bg_pane })
 hl("TabLine", { fg = p.text_secondary, bg = p.sidebar })
 hl("TabLineFill", { fg = p.text_secondary, bg = p.bg })
 hl("TabLineSel", { fg = p.accent, bg = p.raised, bold = true })
@@ -275,8 +275,8 @@ hl("GitSignsTopdelete", { fg = p.danger })
 hl("GitSignsChangedelete", { fg = p.warning })
 hl("GitSignsUntracked", { fg = p.info })
 
--- Statusline groups this config defines itself, so switching themes at runtime
--- repaints the whole bar instead of only its base groups.
+-- Statusline groups this config references, so a theme switch repaints the
+-- whole bar instead of only its base groups.
 hl("StatuslineText", { fg = p.text, bg = p.bg_pane, bold = true })
 hl("StatuslineMuted", { fg = p.text_secondary, bg = p.bg_pane })
 hl("StatuslineBranch", { fg = p.ansi5, bg = p.bg_pane })

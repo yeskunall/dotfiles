@@ -193,55 +193,23 @@ end
 
 -- [[ Statusline ]]
 -- A segmented line: a colored mode block, then the branch, diff and
--- diagnostics counts, then a muted right side. The Rex palette is repeated
--- here because the statusline draws with its own highlight groups.
-local sl = {
-  bg = "#0f1610",
-  text = "#a8e5a8",
-  muted = "#689069",
-  blue = "#55b884",
-  green = "#4fd24f",
-  yellow = "#a5dc5f",
-  red = "#cf9a5f",
-  purple = "#8fce74",
-  cyan = "#5fdcb0",
-}
-
+-- diagnostics counts, then a muted right side. The colors come from the
+-- active colorscheme's Statusline groups; none are defined here, so a theme
+-- switch repaints the whole bar.
 local arrow = vim.fn.nr2char(0xe0b0) -- powerline right arrow
 local branch_icon = vim.fn.nr2char(0xe0a0) -- git branch
 
-local function sl_hl(name, fg, bg, bold)
-  vim.api.nvim_set_hl(0, name, { fg = fg, bg = bg, bold = bold })
-end
-
--- Every group the statusline references is defined once, here: changing
--- highlights while the statusline is evaluated makes Neovim redraw recursively.
-sl_hl("Statusline", sl.text, sl.bg, false)
-sl_hl("StatuslineNC", sl.muted, sl.bg, false)
-sl_hl("StatuslineText", sl.text, sl.bg, true)
-sl_hl("StatuslineMuted", sl.muted, sl.bg, false)
-sl_hl("StatuslineBranch", sl.purple, sl.bg, false)
-sl_hl("StatuslineAdd", sl.green, sl.bg, false)
-sl_hl("StatuslineChange", sl.yellow, sl.bg, false)
-sl_hl("StatuslineDelete", sl.red, sl.bg, false)
-sl_hl("StatuslineError", sl.red, sl.bg, false)
-sl_hl("StatuslineWarn", sl.yellow, sl.bg, false)
-
--- mode key -> { label, highlight suffix, color }
+-- mode key -> { label, highlight suffix }
 local sl_modes = {
-  n = { "NORMAL", "Normal", sl.blue },
-  i = { "INSERT", "Insert", sl.green },
-  v = { "VISUAL", "Visual", sl.purple },
-  V = { "V-LINE", "Visual", sl.purple },
-  ["\22"] = { "V-BLOCK", "Visual", sl.purple },
-  c = { "COMMAND", "Command", sl.yellow },
-  R = { "REPLACE", "Replace", sl.red },
-  t = { "TERM", "Term", sl.cyan },
+  n = { "NORMAL", "Normal" },
+  i = { "INSERT", "Insert" },
+  v = { "VISUAL", "Visual" },
+  V = { "V-LINE", "Visual" },
+  ["\22"] = { "V-BLOCK", "Visual" },
+  c = { "COMMAND", "Command" },
+  R = { "REPLACE", "Replace" },
+  t = { "TERM", "Term" },
 }
-for _, mode in pairs(sl_modes) do
-  sl_hl("StatuslineMode" .. mode[2], sl.bg, mode[3], true)
-  sl_hl("StatuslineSep" .. mode[2], mode[3], sl.bg, false)
-end
 
 -- Statusline text is a format string, so a literal % in a file name or count
 -- would otherwise escape the highlight that follows it.
@@ -258,7 +226,7 @@ local function sl_icon()
 end
 
 local function statusline()
-  local mode = sl_modes[vim.api.nvim_get_mode().mode:sub(1, 1)] or { "OTHER", "Normal", sl.muted }
+  local mode = sl_modes[vim.api.nvim_get_mode().mode:sub(1, 1)] or { "OTHER", "Normal" }
   local name = vim.fn.expand "%:t"
   local left = {
     "%#StatuslineMode" .. mode[2] .. "#  " .. mode[1] .. "  %#StatuslineSep" .. mode[2] .. "#"
