@@ -1,5 +1,6 @@
 import type {
   PluginAPI,
+  PluginExecutor,
   PluginThread,
   Subscription,
   ThreadAssistantMessage,
@@ -27,7 +28,7 @@ function textOf(message: ThreadAssistantMessage): string {
 
 /** Resolve with the state the thread settles in, without ever stopping it. */
 function waitUntilSettled(thread: PluginThread): Promise<ThreadState> {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     let subscription: Subscription | undefined
     let settled = false
     const finish = (state: ThreadState) => {
@@ -36,15 +37,27 @@ function waitUntilSettled(thread: PluginThread): Promise<ThreadState> {
       subscription?.unsubscribe()
       resolve(state)
     }
+    const fail = (error: unknown) => {
+      if (settled) return
+      settled = true
+      subscription?.unsubscribe()
+      reject(error)
+    }
 
     // Subscribe before reading the current state so a turn that finishes in
-    // between still reaches us.
-    subscription = thread.state.subscribe((state) => {
-      if (state === "idle" || state === "error") finish(state)
+    // between still reaches us. A cached state may replay during subscribe, so
+    // release the subscription that arrives after that replay.
+    subscription = thread.state.subscribe({
+      next: (state) => {
+        if (state === "idle" || state === "error") finish(state)
+      },
+      error: fail,
     })
+    if (settled) subscription.unsubscribe()
+
     void thread.state.get().then((state) => {
       if (state === "idle" || state === "error") finish(state)
-    })
+    }, fail)
   })
 }
 
@@ -57,7 +70,10 @@ async function lastReply(thread: PluginThread): Promise<ThreadAssistantMessage |
  * A side thread keeps working until it answers, so a wait that expires mid-turn
  * is followed by the thread's state instead of cancelling the thread.
  */
-async function waitForAnswer(thread: PluginThread): Promise<ThreadAssistantMessage> {
+async function waitForAnswer(
+  thread: PluginThread,
+  executor: PluginExecutor,
+): Promise<ThreadAssistantMessage> {
   let expired: unknown
   try {
     return await thread.waitForResponse({ timeoutMs: WAIT_CHUNK_MS })
@@ -65,9 +81,17 @@ async function waitForAnswer(thread: PluginThread): Promise<ThreadAssistantMessa
     expired = error
   }
 
-  if ((await waitUntilSettled(thread)) === "idle") {
-    const reply = await lastReply(thread)
-    if (reply) return reply
+  // waitForResponse keeps a remote executor awake while it waits, so the wait
+  // that replaces it has to hold that lease itself.
+  const lease =
+    executor.kind === "local" ? undefined : await executor.keepAlive().catch(() => undefined)
+  try {
+    if ((await waitUntilSettled(thread)) === "idle") {
+      const reply = await lastReply(thread)
+      if (reply) return reply
+    }
+  } finally {
+    lease?.unsubscribe()
   }
   throw expired
 }
@@ -103,7 +127,7 @@ export default function (amp: PluginAPI) {
 
       let answer: string
       try {
-        answer = textOf(await waitForAnswer(btw)) || "(No response.)"
+        answer = textOf(await waitForAnswer(btw, ctx.system.executor)) || "(No response.)"
       } catch (error) {
         // The thread is still there and may have more to say, so link it
         // instead of stopping it.
