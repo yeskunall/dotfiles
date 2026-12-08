@@ -38,11 +38,14 @@ fpath=("${XDG_DATA_HOME}/zsh/completions" $fpath);
 if (( $+commands[rex] )); then
   _rex_completion="${XDG_DATA_HOME}/zsh/completions/_rex";
   if [[ ! -s "$_rex_completion" || "$_rex_completion" -ot "${commands[rex]}" ]]; then
-    if rex completion zsh > "${_rex_completion}.tmp"; then
-      mv -f "${_rex_completion}.tmp" "$_rex_completion";
+    # A unique name keeps concurrent shells from clobbering each other's output
+    _rex_completion_tmp="${_rex_completion:h}/rex.$$.tmp";
+    if rex completion zsh > "$_rex_completion_tmp"; then
+      mv -f "$_rex_completion_tmp" "$_rex_completion";
     else
-      rm -f "${_rex_completion}.tmp";
+      rm -f "$_rex_completion_tmp";
     fi
+    unset _rex_completion_tmp;
   fi
   unset _rex_completion;
 fi
