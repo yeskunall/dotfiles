@@ -149,7 +149,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 -- [[ Colorscheme ]]
 -- Rex's "Phosphor Archive" palette, converted from the theme Rex ships with.
 -- A plain Lua file loads faster than a plugin and needs no compile step.
-vim.cmd.colorscheme "rex-phosphor"
+vim.cmd.colorscheme "phosphor-archive"
 
 -- Keep the old theme available as a fallback. `pack` puts the plugin on
 -- 'runtimepath' without loading it, so `:colorscheme github_dark_default`

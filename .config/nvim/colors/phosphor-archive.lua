@@ -7,7 +7,7 @@
 vim.o.background = "dark"
 vim.cmd "hi clear"
 if vim.g.syntax_on then vim.cmd "syntax reset" end
-vim.g.colors_name = "rex-phosphor"
+vim.g.colors_name = "phosphor-archive"
 
 local p = {
   bg = "#0a120c",
