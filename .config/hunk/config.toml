@@ -1,9 +1,3 @@
-# Rex "Phosphor Archive" for Hunk.
-#
-# Colors come from Rex's SuperDesignTokens bundle: the terminal ANSI palette and
-# the semantic UI tokens for the same theme. Keep the UI palette and the syntax
-# table in step with `.config/nvim/colors/phosphor-archive.lua`.
-
 line_numbers = true
 mode = "auto"
 theme = "custom"
@@ -47,7 +41,6 @@ selectedHunk = "#1e4020"
 text = "#a8e5a8"
 
 [custom_theme.syntax_scopes]
-# Shiki/TextMate scopes, mapped from the Neovim theme's treesitter groups.
 source = "#a8e5a8"
 
 comment = "#689069"
