@@ -147,35 +147,9 @@ vim.api.nvim_create_autocmd("PackChanged", {
 })
 
 -- [[ Colorscheme ]]
--- The one plugin that has to load during startup: a colorscheme applied after
--- the first redraw would flash the default theme. GitHub Dark matches the
--- Ghostty theme in `.config/ghostty/themes/github-dark`.
-pack { gh "projekt0n/github-nvim-theme" }
-local theme_compiled = vim.fs.joinpath(
-  vim.fn.stdpath "cache",
-  "github-theme",
-  "github_dark_default_compiled"
-)
-local theme_plugin =
-  vim.fs.joinpath(vim.fn.stdpath "data", "site", "pack", "core", "opt", "github-nvim-theme")
-local theme_chunk = loadfile(theme_compiled)
-local plugin_mtime = vim.fn.getftime(vim.fs.joinpath(theme_plugin, ".git"))
-local compiled_mtime = vim.fn.getftime(theme_compiled)
-if theme_chunk and (plugin_mtime == -1 or compiled_mtime >= plugin_mtime) then
-  -- The plugin writes this compiled chunk on first use; use it only while it
-  -- is at least as new as the plugin's .git, so an update recompiles.
-  theme_chunk()
-  require("github-theme.autocmds").set_autocmds()
-else
-  -- Compile only the active theme. `require("github-theme").setup()` compiles
-  -- all 11 themes on first use, which costs ~20 ms of a cold start.
-  local config = require "github-theme.config"
-  config.set_theme "github_dark_default"
-  require("github-theme.lib.compiler").compile { theme = "github_dark_default" }
-  local chunk = loadfile(theme_compiled)
-  if chunk then chunk() end
-  require("github-theme.autocmds").set_autocmds()
-end
+-- Rex's "Phosphor Archive" palette, converted from the theme Rex ships with.
+-- A plain Lua file loads faster than a plugin and needs no compile step.
+vim.cmd.colorscheme "rex-phosphor"
 
 -- [[ Icons and statusline ]]
 -- nvim-web-devicons supplies file icons for nvim-tree, telescope, and the
@@ -214,18 +188,18 @@ end
 
 -- [[ Statusline ]]
 -- A segmented line: a colored mode block, then the branch, diff and
--- diagnostics counts, then a muted right side. The GitHub Dark palette is
--- repeated here because the statusline draws with its own highlight groups.
+-- diagnostics counts, then a muted right side. The Rex palette is repeated
+-- here because the statusline draws with its own highlight groups.
 local sl = {
-  bg = "#0d1117",
-  text = "#e6edf3",
-  muted = "#8b949e",
-  blue = "#58a6ff",
-  green = "#3fb950",
-  yellow = "#d29922",
-  red = "#ff7b72",
-  purple = "#bc8cff",
-  cyan = "#39c5cf",
+  bg = "#0f1610",
+  text = "#a8e5a8",
+  muted = "#689069",
+  blue = "#55b884",
+  green = "#4fd24f",
+  yellow = "#a5dc5f",
+  red = "#cf9a5f",
+  purple = "#8fce74",
+  cyan = "#5fdcb0",
 }
 
 local arrow = vim.fn.nr2char(0xe0b0) -- powerline right arrow
