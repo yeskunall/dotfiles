@@ -31,6 +31,22 @@ source "${XDG_CONFIG_HOME}/zinit/plugins.zsh";
 
 # Load completions
 [[ -d "${XDG_CACHE_HOME}/zsh" ]] || mkdir -p "${XDG_CACHE_HOME}/zsh";
+[[ -d "${XDG_DATA_HOME}/zsh/completions" ]] || mkdir -p "${XDG_DATA_HOME}/zsh/completions";
+fpath=("${XDG_DATA_HOME}/zsh/completions" $fpath);
+
+# `rex` ships its own completion; regenerate it when the CLI is newer
+if (( $+commands[rex] )); then
+  _rex_completion="${XDG_DATA_HOME}/zsh/completions/_rex";
+  if [[ ! -s "$_rex_completion" || "$_rex_completion" -ot "${commands[rex]}" ]]; then
+    if rex completion zsh > "${_rex_completion}.tmp"; then
+      mv -f "${_rex_completion}.tmp" "$_rex_completion";
+    else
+      rm -f "${_rex_completion}.tmp";
+    fi
+  fi
+  unset _rex_completion;
+fi
+
 autoload -Uz compinit && compinit -d "${XDG_CACHE_HOME}/zsh/.zcompdump";
 
 # Enable replaying of cached completions
