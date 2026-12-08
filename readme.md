@@ -12,7 +12,5 @@ This is my opinionated minimal config (setup), tailored to work with macOS with 
 
 - Browser
   - [Brave](https://brave.com/)
-- Editor
-  - [Zed](https://zed.dev/)
 - Terminal Emulator
   - [Ghostty](http://ghostty.org/)
