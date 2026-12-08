@@ -1,9 +1,5 @@
 {
   "plugins": {
-    "github-nvim-theme": {
-      "rev": "c106c9472154d6b2c74b74565616b877ae8ed31d",
-      "src": "https://github.com/projekt0n/github-nvim-theme"
-    },
     "gitsigns.nvim": {
       "rev": "3a807e2df9b8cf65997d49d41842d6229b484eed",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
