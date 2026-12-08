@@ -151,6 +151,11 @@ vim.api.nvim_create_autocmd("PackChanged", {
 -- A plain Lua file loads faster than a plugin and needs no compile step.
 vim.cmd.colorscheme "rex-phosphor"
 
+-- Keep the old theme available as a fallback. `pack` puts the plugin on
+-- 'runtimepath' without loading it, so `:colorscheme github_dark_default`
+-- still works when comparing the two.
+pack { gh "projekt0n/github-nvim-theme" }
+
 -- [[ Icons and statusline ]]
 -- nvim-web-devicons supplies file icons for nvim-tree, telescope, and the
 -- statusline.
