@@ -1,4 +1,5 @@
 sandbox_mode = "workspace-write"
+web_search = "live"
 
 [sandbox_workspace_write]
 writable_roots = ["~/dev/remote/github.com"]
