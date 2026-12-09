@@ -1,0 +1,6 @@
+{
+  "defaultPermissionMode": "allow-all",
+  "sandbox": {
+    "enabled": false
+  }
+}
