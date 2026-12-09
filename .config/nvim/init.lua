@@ -156,6 +156,10 @@ vim.cmd.colorscheme "phosphor-archive"
 -- statusline.
 pack { gh "nvim-mini/mini.nvim", gh "nvim-tree/nvim-web-devicons" }
 
+-- Copilot supplies inline suggestions. Run :Copilot setup to sign in;
+-- its default Tab mapping accepts a suggestion.
+pack({ gh "github/copilot.vim" }, { load = true })
+
 -- Telescope and its plenary dependency; loaded on first use.
 pack { gh "nvim-lua/plenary.nvim", gh "nvim-telescope/telescope.nvim" }
 
