@@ -9,3 +9,6 @@ enabled = false
 [sandbox_workspace_write]
 network_access = true
 writable_roots = ["~/dev/remote/github.com"]
+
+[plugins."codex-security@openai-curated-remote"]
+enabled = true
