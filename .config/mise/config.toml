@@ -83,6 +83,7 @@ zoxide = "0.10.0"
 
 "http:amp" = { version = "0.0.1796817645-g356eb0", url = "https://static.ampcode.com/cli/{{ version }}/amp-{{ os(macos='darwin') }}-{{ arch() }}", checksum_url = "https://static.ampcode.com/cli/{{ version }}/{{ os(macos='darwin') }}-{{ arch() }}-amp.sha256", version_list_url = "https://static.ampcode.com/cli/cli-version.txt" }
 
+"npm:@pen.dev/cli" = "0.3.22"
 "npm:@tigrisdata/cli" = "3.20.0"
 
 "pipx:csvkit" = "2.2.0"
