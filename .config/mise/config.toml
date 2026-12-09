@@ -7,6 +7,9 @@ python.uv_venv_auto = true
 self_update.auto = true
 self_update.minimum_release_age = "0s"
 
+[env]
+COPILOT_AUTO_UPDATE = "false"
+
 [tools]
 act = "0.2.98"
 agent-browser = "0.45.0"
