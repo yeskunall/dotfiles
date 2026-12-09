@@ -7,6 +7,9 @@ python.uv_venv_auto = true
 self_update.auto = true
 self_update.minimum_release_age = "0s"
 
+[env]
+COPILOT_AUTO_UPDATE = "false"
+
 [tools]
 act = "0.2.98"
 agent-browser = "0.45.0"
@@ -60,8 +63,10 @@ zoxide = "0.10.0"
 
 "aqua:abiosoft/colima" = "0.10.3"
 "aqua:duckdb/duckdb" = "1.5.6"
+"aqua:github/copilot-cli" = "1.0.119"
 "aqua:neilotoole/sq" = "0.55.0"
 "aqua:neovim/neovim" = "0.12.6"
+"aqua:openai/codex" = "0.173.0"
 "aqua:pnpm/pnpm" = "12.24.0"
 
 "conda:aria2" = "1.37.0"
