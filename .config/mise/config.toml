@@ -60,8 +60,10 @@ zoxide = "0.10.0"
 
 "aqua:abiosoft/colima" = "0.10.3"
 "aqua:duckdb/duckdb" = "1.5.6"
+"aqua:github/copilot-cli" = "1.0.119"
 "aqua:neilotoole/sq" = "0.55.0"
 "aqua:neovim/neovim" = "0.12.6"
+"aqua:openai/codex" = "0.173.0"
 "aqua:pnpm/pnpm" = "12.24.0"
 
 "conda:aria2" = "1.37.0"
