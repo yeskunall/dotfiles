@@ -8,6 +8,7 @@
 [core]
   autocrlf = false
   editor = nvim
+  hooksPath = ~/.config/git/hooks
   pager = hunk pager
   untrackedCache = true # https://git-scm.com/docs/git-update-index#_untracked_cache
 [gpg]
