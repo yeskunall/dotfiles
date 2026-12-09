@@ -4,5 +4,7 @@
   "effortLevel": "low",
   "sandbox": {
     "enabled": false
-  }
+  },
+  "theme": "high-contrast",
+  "transparentBackground": true
 }
