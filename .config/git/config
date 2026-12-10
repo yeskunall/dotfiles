@@ -19,6 +19,8 @@
   path = config.local
 [init]
   defaultBranch = main
+[opencode]
+  coauthor = opencode-agent[bot] <opencode-agent[bot]@users.noreply.github.com>
 [pager]
   log = less -FRX
 [user]
