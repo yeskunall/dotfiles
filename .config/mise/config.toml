@@ -76,7 +76,7 @@ zoxide = "0.10.0"
 "conda:poppler" = "26.11.0"
 "conda:sqlite" = "3.54.1"
 
-"github:beeper/bridge-manager" = { version = "0.15.0", version_prefix = "v", matching = "bbctl-macos-", rename_exe = { "bbctl-macos-*" = "bbctl" } }
+"github:beeper/bridge-manager" = { version = "0.15.0", version_prefix = "v", matching = "bbctl-macos-", rename_exe = { "bbctl-macos-*" = "bbctl" }, os = ["macos"] }
 "github:icann/icann-rdap" = "1.0.1"
 "github:ipinfo/cli" = { version = "3.3.4", version_prefix = "ipinfo-", matching = "ipinfo_", rename_exe = { "ipinfo_*" = "ipinfo" } }
 "github:pystardust/ani-cli" = "5.2"
