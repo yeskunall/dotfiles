@@ -1,11 +1,4 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": [
-    {
-      "package": "opencode-attribution@0.2.0",
-      "options": {
-        "harness": false
-      }
-    }
-  ]
+  "plugins": ["./plugins/attribution"]
 }
