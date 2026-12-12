@@ -1,0 +1,14 @@
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
+sandbox_mode = "workspace-write"
+web_search = "live"
+
+[analytics]
+enabled = false
+
+[sandbox_workspace_write]
+network_access = true
+writable_roots = ["~/dev/remote/github.com"]
+
+[plugins."codex-security@openai-curated-remote"]
+enabled = true
