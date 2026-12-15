@@ -1,0 +1,16 @@
+#!/bin/sh
+# Chain to the repository's own hook of the same name.
+#
+# The global core.hooksPath points here, so Git no longer runs .git/hooks
+# directly. This dispatcher preserves any hook a repository still has there.
+
+name=$(basename "$0")
+
+git_dir=$(git rev-parse --git-common-dir 2>/dev/null) || exit 0
+repo_hook="$git_dir/hooks/$name"
+
+if [ -x "$repo_hook" ] && [ "$repo_hook" != "$0" ]; then
+  exec "$repo_hook" "$@"
+fi
+
+exit 0
