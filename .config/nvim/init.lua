@@ -292,7 +292,25 @@ local function setup_nvimtree()
     view = { width = 32 },
     renderer = { group_empty = true },
     git = { enable = true, ignore = false },
-    filters = { dotfiles = false, git_ignored = false },
+    filters = {
+      dotfiles = false,
+      git_ignored = false,
+      -- Keep project configuration and generated directories visible.
+      custom = {
+        "^\\.git$",
+        "^\\.DS_Store.\\?$",
+        "^\\._",
+        "^\\.AppleDouble$",
+        "^\\.DocumentRevisions-V100$",
+        "^\\.fseventsd$",
+        "^\\.LSOverride$",
+        "^\\.Spotlight-V100$",
+        "^\\.TemporaryItems$",
+        "^\\.Trash$",
+        "^\\.Trashes$",
+        "^\\.VolumeIcon\\.icns$",
+      },
+    },
     update_focused_file = { enable = true },
   }
   return true
