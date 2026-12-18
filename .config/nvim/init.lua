@@ -295,7 +295,6 @@ local function setup_nvimtree()
     filters = {
       dotfiles = false,
       git_ignored = false,
-      -- Keep project configuration and generated directories visible.
       custom = {
         "^\\.git$",
         "^\\.DS_Store.\\?$",
@@ -309,6 +308,14 @@ local function setup_nvimtree()
         "^\\.Trash$",
         "^\\.Trashes$",
         "^\\.VolumeIcon\\.icns$",
+        "^\\.directory$",
+        "^\\.fuse_hidden",
+        "^\\.gvfs$",
+        "^\\.ICEauthority$",
+        "^\\.nfs",
+        "^\\.Trash-",
+        "^\\.Xauthority$",
+        "^\\.xsession-errors",
       },
     },
     update_focused_file = { enable = true },
