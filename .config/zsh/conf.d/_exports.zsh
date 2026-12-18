@@ -22,6 +22,8 @@
 # tl;dr: the order (and therefore the file name) in which
 # the configuration is loaded matters
 
+export ANI_CLI_DOWNLOAD_DIR="$HOME/Movies/Anime";
+
 # Disable Astro telemetry
 # See https://astro.build/telemetry/ for more
 export ASTRO_TELEMETRY_DISABLED="1";
