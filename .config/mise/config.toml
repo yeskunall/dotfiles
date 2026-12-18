@@ -40,7 +40,7 @@ infisical = { version = "0.45.19", asset_pattern = "cli_{{ version }}_{{ os(maco
 lazydocker = "0.25.2"
 lazygit = "0.67.0"
 mr-boxington = "2.0.0"
-node = "26.14.0"
+node = "26.15.1"
 nub = "0.11.3"
 opencode = "2.5.1"
 pandoc = "3.14"
