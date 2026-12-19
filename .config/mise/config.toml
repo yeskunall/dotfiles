@@ -13,7 +13,7 @@ COPILOT_AUTO_UPDATE = "false"
 [tools]
 act = "0.2.99"
 agent-browser = "0.45.0"
-aws-cli = { version = "2.43.7", platforms = { windows-arm64 = { bin_path = "Amazon/AWSCLIV2", url = "https://awscli.amazonaws.com/AWSCLIV2-{{ version }}.msi" }, windows-x64 = { bin_path = "Amazon/AWSCLIV2", url = "https://awscli.amazonaws.com/AWSCLIV2-{{ version }}.msi" } }, symlink_bins = "true" }
+aws-cli = { version = "2.43.7", symlink_bins = "true" }
 bat = "0.27.0"
 bun = "1.4.5"
 deno = "2.9.9"
