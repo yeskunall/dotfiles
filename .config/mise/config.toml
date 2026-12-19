@@ -114,6 +114,7 @@ zoxide = "0.11.0"
 "brew-cask:font-commit-mono-nerd-font" = { version = "latest", os = "macos" }
 "brew-cask:font-sf-mono-nerd-font-ligaturized" = { version = "latest", os = "macos" }
 "brew-cask:knockknock" = { version = "latest", os = "macos" }
+"brew-cask:ladybird" = { version = "latest", os = "macos/arm64" }
 "brew-cask:localsend" = { version = "latest", os = "macos" }
 "brew-cask:pen" = { version = "latest", os = "macos" }
 "brew-cask:raycast" = { version = "latest", os = "macos" }
