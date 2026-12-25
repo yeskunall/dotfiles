@@ -1,0 +1,35 @@
+#!/bin/sh
+# Add the Codex co-author trailer to commits made inside a Codex session.
+#
+# Codex injects CODEX_THREAD_ID into the shell commands it runs, so this only
+# touches Codex commits. Other commits are left alone.
+
+msg_file=$1
+
+# Chain to the repository's own prepare-commit-msg hook when one exists.
+git_dir=$(git rev-parse --git-common-dir 2>/dev/null) || exit 0
+repo_hook="$git_dir/hooks/prepare-commit-msg"
+if [ -x "$repo_hook" ] && [ "$repo_hook" != "$0" ]; then
+  "$repo_hook" "$@" || exit $?
+fi
+
+[ -n "$CODEX_THREAD_ID" ] || exit 0
+
+trailer='Co-authored-by: Codex <267193182+codex@users.noreply.github.com>'
+legacy='Co-authored-by: Codex <noreply@openai.com>'
+
+grep -qxF "$trailer" "$msg_file" && exit 0
+
+# Normalize the address Codex's built-in attribution uses so GitHub links it.
+if grep -qxF "$legacy" "$msg_file"; then
+  tmp=$(mktemp "${TMPDIR:-/tmp}/codex-coauthor.XXXXXX") || exit 0
+  awk -v old="$legacy" -v new="$trailer" '$0 == old { print new; next } { print }' "$msg_file" > "$tmp" \
+    && mv "$tmp" "$msg_file" || rm -f "$tmp"
+  exit 0
+fi
+
+# Keep one blank line between the body and the trailer block.
+if [ -s "$msg_file" ] && [ -n "$(tail -c 1 "$msg_file")" ]; then
+  printf '\n' >> "$msg_file"
+fi
+printf '\n%s\n' "$trailer" >> "$msg_file"
