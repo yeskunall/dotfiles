@@ -297,7 +297,7 @@ local function setup_nvimtree()
       git_ignored = false,
       custom = {
         "^\\.git$",
-        "^\\.amp/in",
+        "^\\.amp/in\\(/\\|$\\)",
         "^\\.DS_Store.\\?$",
         "^\\._",
         "^\\.AppleDouble$",
