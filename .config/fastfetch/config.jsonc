@@ -1,12 +1,6 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
 
-  // Shaded Apple logo. Other ways to push the logo:
-  // - Built-in art: "source": "macOS3" (this), "macOS" (default Apple), "macOS_small", etc. (`fastfetch --list-logos`)
-  // - Custom ASCII/ANSI art: "type": "file-raw", "source": "~/.config/fastfetch/logo.txt"
-  // - 2D image as ASCII (needs libchafa: `brew install chafa`): "type": "chafa", "source": "~/.config/fastfetch/logo.png", "width": 40
-  // - 2D image as a real picture in Ghostty (Kitty graphics): "type": "kitty", "source": "~/.config/fastfetch/logo.png", "width": 40
-  // - 3D slab logo (spins with `fastfetch --watch`): "type": "spin", "source": "macOS3", "spin": { "tilt": 20 }
   "logo": {
     "type": "builtin",
     "source": "macOS3",
@@ -18,8 +12,6 @@
   "display": {
     "separator": "  ",
     "key": {
-      // Text-only keys. Use "both-1" for Nerd Font icon + label, or "icon" for icons only.
-      // Override any module's icon with "keyIcon" in that module's config.
       "type": "string",
       "width": 18
     }
@@ -51,13 +43,10 @@
     { "type": "physicaldisk", "key": "SSD", "hideVirtual": true, "temp": true, "health": true },
     { "type": "battery", "key": "Battery" },
     "poweradapter",
-    // Default route is the active VPN (utun6) while connected; en0 is the Wi-Fi LAN address
     { "type": "localip", "key": "Local IP", "format": "{ipv4} ({ifname})" },
     { "type": "localip", "key": "LAN IP", "namePrefix": "en0", "defaultRouteOnly": false, "showIpv6": false, "showMac": false, "format": "{ipv4}" },
     "wifi",
     { "type": "publicip", "timeout": 1000 },
-    // Shows the Wi-Fi DNS setting (Cloudflare). While NordVPN is connected, macOS
-    // resolves through NordVPN's utun6 proxy at 100.64.0.2, which forwards upstream.
     { "type": "command", "key": "DNS", "keyIcon": "󰇖", "text": "~/.config/fastfetch/dns.sh" },
     "bluetooth",
     "sound",
