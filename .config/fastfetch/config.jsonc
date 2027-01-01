@@ -1,0 +1,57 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "type": "builtin",
+    "source": "macOS3",
+    "padding": {
+      "right": 2
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "key": {
+      "type": "string",
+      "width": 18
+    }
+  },
+  "modules": [
+    "title",
+    "separator",
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "editor",
+    "terminal",
+    "terminalfont",
+    { "type": "display", "key": "Display" },
+    { "type": "brightness", "key": "Brightness" },
+    "wm",
+    "wmtheme",
+    "theme",
+    { "type": "cpu", "showPeCoreCount": true, "temp": true },
+    { "type": "gpu", "driverSpecific": true, "temp": true },
+    "memory",
+    "physicalmemory",
+    "swap",
+    "disk",
+    { "type": "physicaldisk", "key": "SSD", "hideVirtual": true, "temp": true, "health": true },
+    { "type": "battery", "key": "Battery" },
+    "poweradapter",
+    { "type": "localip", "key": "Local IP", "format": "{ipv4} ({ifname})" },
+    { "type": "localip", "key": "LAN IP", "namePrefix": "en0", "defaultRouteOnly": false, "showIpv6": false, "showMac": false, "format": "{ipv4}" },
+    "wifi",
+    { "type": "publicip", "timeout": 1000 },
+    { "type": "command", "key": "DNS", "keyIcon": "󰇖", "text": "~/.config/fastfetch/dns.sh" },
+    "bluetooth",
+    "sound",
+    "camera",
+    "npu",
+    { "type": "weather", "location": "Ottawa", "timeout": 1000 },
+    "locale",
+    "break",
+    "colors"
+  ]
+}
