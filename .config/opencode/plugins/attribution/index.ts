@@ -1,6 +1,7 @@
 import { Plugin } from "@opencode/plugin"
 
-const coAuthor = "Co-authored-by: OpenCode <265697+opencode@users.noreply.github.com>"
+const coAuthor =
+  "Co-authored-by: opencode-agent[bot] <219766164+opencode-agent[bot]@users.noreply.github.com>"
 
 export default Plugin.define({
   id: "dotfiles-attribution",
